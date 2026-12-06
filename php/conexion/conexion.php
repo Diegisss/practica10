@@ -23,6 +23,7 @@ class Connection{
             return $this->con;
         }catch(PDOException $e){
             echo "Problema en la conexión: " . $e->getMessage();
+            exit;
         }
     }
 }
