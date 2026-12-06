@@ -101,7 +101,7 @@
                 $opcion = $_POST['op'] ?? null;
             ?>
             <p>Operaciones disponibles: </p>
-            <form action="index.php" method="post">
+            <form action="php/operaciones/procesarOperacion" method="post">
                 <input type="hidden" name="tabla" value="<?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?>">
 
                 <?php if(!empty($permisos)): ?>
