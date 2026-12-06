@@ -1,0 +1,29 @@
+<?php
+    session_start();
+
+    if(!isset($_SESSION['usuario'])){
+        header('Location: formularios/autorizacion/login.html');
+        exit;
+    }
+
+    require_once 'php/conexion/conexion.php';
+    $conexion = new Connection();
+    $con = $conexion->openConnection();
+
+    $usuarioActual=$_SESSION['usuario'];
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel</title>
+</head>
+<body>
+    <header>
+        <div>
+            <h3>PlataformaOnline_DiegoJaimes</h3>
+        </div>
+    </header>
+</body>
+</html>
