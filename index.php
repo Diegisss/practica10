@@ -12,9 +12,25 @@
 
     
     $usuarioActual=$_SESSION['usuario'];
-    $consulta = "SELECT table_name, string_agg(privilege_type, ', ') AS privilegios FROM information_schema.table_privileges WHERE grantee = CURRENT_USER AND table_schema = 'public' GROUP BY table_name ORDER BY table_name";
+    $consulta = "SELECT p.table_name, t.table_type, string_agg(p.privilege_type, ', ') AS privilegios FROM information_schema.table_privileges p, information_schema.tables t
+                WHERE p.table_name = t.table_name
+                AND p.table_schema = t.table_schema
+                AND P.grantee = CURRENT_USER
+                AND P.table_schema = 'public'
+                AND p.table_name <> 'bitacora'
+                AND p.privilege_type IN('SELECT', 'INSERT', 'DELETE', 'UPDATE')
+                GROUP BY p.table_name, t.table_type ORDER BY p.table_name";
+
     $stm = $con->query($consulta);
     $tablas = $stm->fetchAll(PDO::FETCH_ASSOC);
+
+    $tablas = [];
+    $vistas = [];
+
+    foreach($tablas as $objeto){
+        if($objeto['table_type'] === 'BASE TABLE'){$tablas[] = $objeto;}
+        elseif($objeto['table_type'] === 'VIEW'){$vistas[] = $objeto;}
+    }
 
     $tablaSeleccionada = $_POST['tabla'] ?? null;
 ?>
@@ -40,12 +56,20 @@
         <h4>Bienvenido al panel de control de la Plataforma</h4>
         <p>Se muestran las tablas u objetos de informacion de acuerdo a los permisos asignados a la cuenta segun el esquema de seguridad</p>
         <?php if(!$tablaSeleccionada): ?>
+            <?php if(!empty($tablas)): ?>
+                <form action="index.php" method="post">
+                    <?php foreach ($tablas as $filas): ?>
+                        <button type="submit" name="tabla" value="<?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>" class="cerrar">
+                            <?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>
+                        </button>
+                    <?php endforeach; ?>
+                </form>
+            <?php else: ?>
+                <p>No cuentas con privilegios sobre las tablas</p>
+            <?php endif; ?>
+        <?php else: ?>
             <form action="index.php" method="post">
-                <?php foreach ($tablas as $filas): ?>
-                    <button type="submit" name="tabla" value="<?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>" class="cerrar">
-                        <?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>
-                    </button>
-                <?php endforeach; ?>
+
             </form>
         <?php endif ?>
     </main>
