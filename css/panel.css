@@ -22,6 +22,7 @@ h4{
     padding: 15px 25px;
     border-radius: 6px;
     border-bottom: 2px solid #cbd5e1;
+    flex: 1px;
 }
 
 .cerrar{
