@@ -1,0 +1,21 @@
+h3{
+    color: blue;
+    font-weight: bold;
+}
+
+h4{
+    color:green;
+    font-weight: bold;
+}
+
+main{
+    padding: 20px;    
+}
+
+.cerrar{
+    border-radius: 6px;
+    color: black;
+    font-weight: bold;
+    background-color: greenyellow;
+}
+
