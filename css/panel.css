@@ -34,3 +34,11 @@ h4{
     background-color: greenyellow;
 }
 
+@media (max-width: 600px){
+    header{
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
+
