@@ -15,10 +15,10 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
         header('Location: ../../index.php');
         exit;
     }catch(PDOException $e){
-        header('Location: ../../formularios/login.html?error=1');
+        header('Location: ../../formularios/autorizacion/login.html?error=1');
         exit;
     }
 }else{
-    header('Location: ../../formularios/login.html');
+    header('Location: ../../formularios/autorizacion/login.html');
     exit;
 }
