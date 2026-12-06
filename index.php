@@ -15,7 +15,7 @@
     $consulta = "SELECT p.table_name, t.table_type, string_agg(p.privilege_type, ', ') AS privilegios FROM information_schema.table_privileges p, information_schema.tables t
                 WHERE p.table_name = t.table_name
                 AND p.table_schema = t.table_schema
-                AND P.grantee = CURRENT_USER
+                AND p.grantee = CURRENT_USER
                 AND P.table_schema = 'public'
                 AND p.table_name <> 'bitacora'
                 AND p.privilege_type IN('SELECT', 'INSERT', 'DELETE', 'UPDATE')
@@ -57,6 +57,7 @@
         <p>Se muestran las tablas u objetos de informacion de acuerdo a los permisos asignados a la cuenta segun el esquema de seguridad</p>
         <?php if(!$tablaSeleccionada): ?>
             <section>
+                <h3>Tablas</h3>
                 <?php if(!empty($tablas)): ?>
                     <form action="index.php" method="post">
                         <?php foreach ($tablas as $filas): ?>
@@ -70,10 +71,11 @@
                 <?php endif; ?>
             </section>
             <section>
+                <h3>Vistas</h3>
                 <?php if(!empty($vistas)): ?>
                     <form action="index.php" method="post">
                         <?php foreach ($vistas as $filas): ?>
-                            <button type="submit" name="vistas" value="<?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>" class="cerrar">
+                            <button type="submit" name="tabla" value="<?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>" class="cerrar">
                                 <?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8'); ?>
                             </button>
                         <?php endforeach; ?>
@@ -84,7 +86,33 @@
             </section>
         <?php else: ?>
             <form action="index.php" method="post">
+                <button type="submit" class="cerrar">volver</button>
+            </form>
+            <h3>Tabla u objeto de informacion seleccionado: </h3>
 
+            <?php 
+                $permisos = '';
+                foreach($todo as $i){
+                    if($i['table_name'] === $tablaSeleccionada){
+                        $permisos = $i['privilegios'];
+                        break;
+                    }
+                }
+                $opcion = $_POST['op'] ?? null;
+            ?>
+            <p>Operaciones disponibles: </p>
+            <form action="index.php" method="post">
+                <input type="hidden" name="tabla" value="<?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?>">
+
+                <?php if(!empty($permisos)): ?>
+                    <?php foreach (explode(', ', $permisos) as $permiso): ?>
+                        <button type="submit" class="cerrar" name="op" value="<?php echo htmlspecialchars($permiso, ENT_QUOTES, 'UTF-8'); ?>">
+                            <?php echo htmlspecialchars($permiso, ENT_QUOTES, 'UTF-8'); ?>
+                        </button>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p> No cuentas con permisos sobre este objeto </p>
+                <?php endif; ?>
             </form>
         <?php endif ?>
     </main>
