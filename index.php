@@ -21,16 +21,16 @@
     <link rel="stylesheet" href="css/panel.css">
 </head>
 <body>
-    <header>
+    <header class="barra-superior">
         <div>
             <h3>PlataformaOnline_DiegoJaimes</h3>
-            <p> Usuario conectado: <span><?php echo htmlspecialchars($usuarioActual, ENT_QUOTES, 'UTF-8')?></span></p>
+            <p> Usuario conectado: <span class="usuario"><?php echo htmlspecialchars($usuarioActual, ENT_QUOTES, 'UTF-8')?></span></p>
         </div>
         <form action="php/conexion/cerrar.php">
             <button type=submit class="cerrar">Cerrar Sesión</button>
         </form>
     </header>
-    <main>
+    <main class="principal">
         <h4>Bienvenido al panel de control de la Plataforma</h4>
         <p>Selecciona la tabla</p>
     </main>
