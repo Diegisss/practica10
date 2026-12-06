@@ -22,12 +22,12 @@
                 GROUP BY p.table_name, t.table_type ORDER BY p.table_name";
 
     $stm = $con->query($consulta);
-    $tablas = $stm->fetchAll(PDO::FETCH_ASSOC);
+    $todo = $stm->fetchAll(PDO::FETCH_ASSOC);
 
     $tablas = [];
     $vistas = [];
 
-    foreach($tablas as $objeto){
+    foreach($todo as $objeto){
         if($objeto['table_type'] === 'BASE TABLE'){$tablas[] = $objeto;}
         elseif($objeto['table_type'] === 'VIEW'){$vistas[] = $objeto;}
     }
@@ -56,17 +56,19 @@
         <h4>Bienvenido al panel de control de la Plataforma</h4>
         <p>Se muestran las tablas u objetos de informacion de acuerdo a los permisos asignados a la cuenta segun el esquema de seguridad</p>
         <?php if(!$tablaSeleccionada): ?>
-            <?php if(!empty($tablas)): ?>
-                <form action="index.php" method="post">
-                    <?php foreach ($tablas as $filas): ?>
-                        <button type="submit" name="tabla" value="<?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>" class="cerrar">
-                            <?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>
-                        </button>
-                    <?php endforeach; ?>
-                </form>
-            <?php else: ?>
-                <p>No cuentas con privilegios sobre las tablas</p>
-            <?php endif; ?>
+            <section>
+                <?php if(!empty($tablas)): ?>
+                    <form action="index.php" method="post">
+                        <?php foreach ($tablas as $filas): ?>
+                            <button type="submit" name="tabla" value="<?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>" class="cerrar">
+                                <?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>
+                            </button>
+                        <?php endforeach; ?>
+                    </form>
+                <?php else: ?>
+                    <p>No cuentas con privilegios sobre las tablas</p>
+                <?php endif; ?>
+            </section>
         <?php else: ?>
             <form action="index.php" method="post">
 
