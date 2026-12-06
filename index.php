@@ -26,8 +26,12 @@
             <p> Usuario conectado: <span><?php echo htmlspecialchars($usuarioActual, ENT_QUOTES, 'UTF-8')?></span></p>
         </div>
         <form action="php/conexion/cerrar.php">
-            <button type=submit>Cerrar Sesión</button>
+            <button type=submit class="cerrar">Cerrar Sesión</button>
         </form>
     </header>
+    <main>
+        <h4>Bienvenido al panel de control de la Plataforma</h4>
+        <p>Selecciona la tabla</p>
+    </main>
 </body>
 </html>
