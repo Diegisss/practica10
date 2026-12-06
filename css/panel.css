@@ -23,7 +23,7 @@ h4{
     border-radius: 6px;
     border-bottom: 2px solid #cbd5e1;
     display: flex;
-    
+    justify-content: space-between;
 }
 
 .cerrar{
