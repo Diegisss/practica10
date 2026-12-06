@@ -114,6 +114,11 @@
                     <p> No cuentas con permisos sobre este objeto </p>
                 <?php endif; ?>
             </form>
+
+            <?php if($opcion): ?>
+                <p> Tabla: <?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?></p>
+                <p> operacion seleccionada: <?php echo htmlspecialchars($opcion, ENT_QUOTES, 'UTF-8'); ?> </p>
+            <?php endif; ?>
         <?php endif ?>
     </main>
 </body>
