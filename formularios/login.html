@@ -6,19 +6,24 @@
     <title>Iniciar Sesion</title>
 </head>
 <body>
-    <form action="procesarLogin.php" method="post">
-        <label for="usuario">Usuario</label>
-        <select id="usuario" name="usuario" required>
-            <option value="" disabled selected>Selecciona un usuario</option>
-            <option value="a24090897">a24090897 (administrador)</option>
-            <option value="usuario1">usuario1</option>
-            <option value="usuario2">usuario2</option>
-        </select>
-        <label for="contrasena">Contraseña</label>
-        <input type="password" id="contrasena" name="contra" required>
-        <button type="button" id="ver" class="btn-ver" onclick="cambiar()">ver</button>
-
-        <button type="submit" class="acceder">Acceder</button>
-    </form>
+    <div style="flex: 1;">
+        <form action="procesarLogin.php" method="post">
+            <div class="campo">
+                <label for="usuario">Usuario</label>
+                <select id="usuario" name="usuario" required>
+                    <option value="" disabled selected>Selecciona un usuario</option>
+                    <option value="a24090897">a24090897 (administrador)</option>
+                    <option value="usuario1">usuario1</option>
+                    <option value="usuario2">usuario2</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" name="contra" required>
+                <button type="button" id="ver" class="btn-ver" onclick="cambiar()">ver</button>
+            </div>
+            <button type="submit" class="acceder">Acceder</button>
+        </form>
+    </div>
 </body>
 </html>
