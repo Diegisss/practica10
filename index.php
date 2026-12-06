@@ -23,6 +23,7 @@
     <header>
         <div>
             <h3>PlataformaOnline_DiegoJaimes</h3>
+            <p> Usuario conectado: <span><?php echo htmlspecialchars($usuarioActual, ENT_QUOTES, 'UTF-8')?></span></p>
         </div>
     </header>
 </body>
