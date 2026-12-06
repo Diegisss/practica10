@@ -8,8 +8,22 @@ h4{
     font-weight: bold;
 }
 
-main{
+.usuario{
+    color:blue;
+    font-weight: bold;
+}
+
+.principal{
     padding: 20px;    
+}
+
+.barra-superior{
+    background-color: #f1f5f9;
+    padding: 15px 25px;
+    border-bottom: 2px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .cerrar{
