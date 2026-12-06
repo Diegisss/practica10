@@ -11,7 +11,7 @@ class Connection{
     public function openConnection(){
         /*En caso de que no haya una sesion*/
         if(!isset($_SESSION['usuario'])){
-            header('Location: ../../formularios/login.html');
+            header('Location: ../../formularios/autorizacion/login.html');
             exit;
         }
 
