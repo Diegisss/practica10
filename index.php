@@ -71,7 +71,7 @@
                 <?php endif; ?>
             </section>
             <section>
-                <h3>Vistas</h3>
+                <h3>Vistas(en mantenimiento hasta 2029)</h3>
                 <?php if(!empty($vistas)): ?>
                     <form action="index.php" method="post">
                         <?php foreach ($vistas as $filas): ?>
