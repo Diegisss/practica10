@@ -3,7 +3,7 @@
 /** @var array $filas */
 ?>
 <?php if (!empty($filas)): ?>
-    <form action="index.php" method="post" onsubmit="return confirm('¿Deseas salir?');">
+    <form action="index.php" method="post" onsubmit="return confirm('¿Estas seguro de que deseas eliminar el registro?');">
         <input type="hidden" name="tabla" value="<?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?>">
         <input type="hidden" name="op" value="DELETE">
         <input type="hidden" name="accion" value="ejecutar">
@@ -16,6 +16,13 @@
                     <?php $llave_compuesta = $f['id_usuario_estudiante'] . '|' . $f['id_curso']; ?>
                     <option value="<?php echo htmlspecialchars($llave_compuesta, ENT_QUOTES, 'UTF-8'); ?>">
                         Alumno: <?php echo htmlspecialchars($f['id_usuario_estudiante'], ENT_QUOTES, 'UTF-8'); ?> - Curso: <?php echo htmlspecialchars($f['id_curso'], ENT_QUOTES, 'UTF-8'); ?>
+                    </option>
+                <?php endforeach; ?>
+            <?php elseif($tablaSeleccionada === 'leccion'): ?>
+                <?php foreach($filas as $f): ?>
+                    <?php $llave_compuesta = $f['id_leccion'] . '|' . $f['id_curso']; ?>
+                    <option value="<?php echo htmlspecialchars($llave_compuesta, ENT_QUOTES, 'UTF-8'); ?>">
+                        Lección: <?php echo htmlspecialchars($f['titulo'] ?? $f['id_leccion'], ENT_QUOTES, 'UTF-8'); ?> Curso: <?php echo htmlspecialchars($f['id_curso'], ENT_QUOTES, 'UTF-8'); ?>
                     </option>
                 <?php endforeach; ?>
             <?php else: ?>
