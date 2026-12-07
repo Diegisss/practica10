@@ -25,6 +25,13 @@
                         Lección: <?php echo htmlspecialchars($f['id_leccion'], ENT_QUOTES, 'UTF-8'); ?> Curso: <?php echo htmlspecialchars($f['id_curso'], ENT_QUOTES, 'UTF-8'); ?>
                     </option>
                 <?php endforeach; ?>
+            <?php elseif ($tablaSeleccionada === 'curso'): ?>
+                <?php foreach ($filas as $f): ?>
+                    <?php $llave = $f['id_curso'] . '|' . $f['id_cat'] . '|' . $f['id_usuario_instructor']; ?>
+                    <option value="<?php echo htmlspecialchars($llave, ENT_QUOTES, 'UTF-8'); ?>">
+                        Curso: <?php echo htmlspecialchars($f['id_curso'], ENT_QUOTES, 'UTF-8'); ?> - Cat: <?php echo htmlspecialchars($f['id_cat'], ENT_QUOTES, 'UTF-8'); ?> - Inst: <?php echo htmlspecialchars($f['id_usuario_instructor'], ENT_QUOTES, 'UTF-8'); ?>
+                    </option>
+                <?php endforeach; ?>
             <?php else: ?>
                 <?php foreach ($filas as $f): ?>
                     <?php $llave = array_keys($f)[0];
