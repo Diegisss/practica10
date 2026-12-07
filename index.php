@@ -127,9 +127,11 @@
                             break;
                         case 'UPDATE':
                             include('php/operaciones/actualizar.php');
+                            include('formularios/operaciones/form_actualizar.php');
                             break;
                         case 'INSERT':
                             include('php/operaciones/insertar.php');
+                            include('formularios/operaciones/form_insertar.php');
                             break;
                         case 'DELETE':
                             include('php/operaciones/borrar.php');
