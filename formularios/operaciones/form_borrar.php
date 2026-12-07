@@ -33,3 +33,10 @@
 <?php else: ?>
     <p>No existen registros para esta tabla</p>
 <?php endif; ?>
+<br><br>
+<iframe src="formularios/operaciones/nota_borrar.html"
+        title="Nota antes de eliminar"
+        width="100%"
+        height="220"
+        style="border: 1px solid #d97706; border-radius: 6px;">
+</iframe>
