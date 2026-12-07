@@ -22,7 +22,7 @@
                 <?php foreach($filas as $f): ?>
                     <?php $llave_compuesta = $f['id_leccion'] . '|' . $f['id_curso']; ?>
                     <option value="<?php echo htmlspecialchars($llave_compuesta, ENT_QUOTES, 'UTF-8'); ?>">
-                        Lección: <?php echo htmlspecialchars($f['titulo'] ?? $f['id_leccion'], ENT_QUOTES, 'UTF-8'); ?> Curso: <?php echo htmlspecialchars($f['id_curso'], ENT_QUOTES, 'UTF-8'); ?>
+                        Lección: <?php echo htmlspecialchars($f['id_leccion'], ENT_QUOTES, 'UTF-8'); ?> Curso: <?php echo htmlspecialchars($f['id_curso'], ENT_QUOTES, 'UTF-8'); ?>
                     </option>
                 <?php endforeach; ?>
             <?php else: ?>
