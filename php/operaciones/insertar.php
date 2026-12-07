@@ -8,7 +8,7 @@ if (isset($_POST['insertar'])) {
     if (!empty($datos)) {
         try {
             
-            foreach (['nombre_pila', 'apellido_pat', 'apellido_mat'] as $campo) {
+            foreach (['nombre_pila', 'apellido_pat', 'apellido_mat', 'correo_elec', 'contrasena'] as $campo) {
                 if (!empty($datos[$campo])) {
                     $datos[$campo] = ucfirst(strtolower(trim($datos[$campo])));
                 }
