@@ -53,7 +53,7 @@ if (isset($_POST['btn_actualizar'])) {
             $stm->execute($valores);
 
             echo "<p>Registro actualizado correctamente.</p>";
-            $idSeleccionado = ''; // Limpiamos para volver al paso 1
+            $idSeleccionado = '';
         } catch (PDOException $e) {
             echo "<p>Error al actualizar el registro: Datos no válidos o faltan permisos.</p>";
         }
@@ -97,7 +97,6 @@ if (!empty($idSeleccionado)) {
     }
 }
 
-// 3. Traemos todas las filas para llenar el <select> del formulario
 $filas = [];
 try {
     $stmt = $con->query("SELECT * FROM " . $tablaSeleccionada);
