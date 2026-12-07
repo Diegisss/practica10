@@ -142,6 +142,14 @@
                                 include('php/operaciones/borrar.php');
                                 include('formularios/operaciones/form_borrar.php');
                                 break;
+                            case 'CONSULTAR':
+                                include('php/inspeccionar/bitacora.php');
+                                include('formularios/inspeccionar/form_bitacora.php');
+                                break;
+                            case 'RECUPERAR':
+                                include('php/inspeccionar/recuperar.php');
+                                include('formularios/inspeccionar/form_recuperar.php');
+                                break;
                             default:
                                 echo '<p>Operacion no disponible</p>';
                                 break;
