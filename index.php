@@ -10,14 +10,15 @@
     $conexion = new Connection();
     $con = $conexion->openConnection();
 
-    
-    $usuarioActual=$_SESSION['usuario'];
+    $usuarioActual = $_SESSION['usuario'];
+    $filtroBitacora = ($usuarioActual === 'a24090897') ? "" : " AND p.table_name <> 'bitacora'";
+
     $consulta = "SELECT p.table_name, t.table_type, string_agg(p.privilege_type, ', ') AS privilegios FROM information_schema.table_privileges p, information_schema.tables t
                 WHERE p.table_name = t.table_name
                 AND p.table_schema = t.table_schema
                 AND p.grantee = CURRENT_USER
-                AND P.table_schema = 'public'
-                AND p.table_name <> 'bitacora'
+                AND p.table_schema = 'public'
+                $filtroBitacora
                 AND p.privilege_type IN('SELECT', 'INSERT', 'DELETE', 'UPDATE')
                 GROUP BY p.table_name, t.table_type ORDER BY p.table_name";
 
@@ -49,7 +50,7 @@
             <p> Usuario conectado: <span class="usuario"><?php echo htmlspecialchars($usuarioActual, ENT_QUOTES, 'UTF-8')?></span></p>
         </div>
         <form action="php/conexion/cerrar.php">
-            <button type=submit class="cerrar">Cerrar Sesión</button>
+            <button type="submit" class="cerrar">Cerrar Sesión</button>
         </form>
     </header>
     <main class="principal">
@@ -98,14 +99,15 @@
                         break;
                     }
                 }
+                $listaPermisos = !empty($permisos) ? explode(', ', $permisos) : [];
                 $opcion = $_POST['op'] ?? null;
             ?>
             <p>Operaciones disponibles: </p>
             <form action="index.php" method="post">
                 <input type="hidden" name="tabla" value="<?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?>">
 
-                <?php if(!empty($permisos)): ?>
-                    <?php foreach (explode(', ', $permisos) as $permiso): ?>
+                <?php if(!empty($listaPermisos)): ?>
+                    <?php foreach ($listaPermisos as $permiso): ?>
                         <button type="submit" class="cerrar" name="op" value="<?php echo htmlspecialchars($permiso, ENT_QUOTES, 'UTF-8'); ?>">
                             <?php echo htmlspecialchars($permiso, ENT_QUOTES, 'UTF-8'); ?>
                         </button>
@@ -116,32 +118,36 @@
             </form>
 
             <?php if($opcion): ?>
-                <p> Tabla: <?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?></p>
-                <p> operacion seleccionada: <?php echo htmlspecialchars($opcion, ENT_QUOTES, 'UTF-8'); ?> </p>
+                <?php if(!in_array($opcion, $listaPermisos)): ?>
+                    <p>No tienes permiso para ejecutar esta operación sobre este objeto.</p>
+                <?php else: ?>
+                    <p> Tabla: <?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?></p>
+                    <p> operacion seleccionada: <?php echo htmlspecialchars($opcion, ENT_QUOTES, 'UTF-8'); ?> </p>
 
-                <?php
-                    switch($opcion){
-                        case 'SELECT':
-                            include('php/operaciones/consultar.php');
-                            include('formularios/operaciones/form_consultar.php');
-                            break;
-                        case 'UPDATE':
-                            include('php/operaciones/actualizar.php');
-                            include('formularios/operaciones/form_actualizar.php');
-                            break;
-                        case 'INSERT':
-                            include('php/operaciones/insertar.php');
-                            include('formularios/operaciones/form_insertar.php');
-                            break;
-                        case 'DELETE':
-                            include('php/operaciones/borrar.php');
-                            include('formularios/operaciones/form_borrar.php');
-                            break;
-                        default:
-                            echo '<p>Operacion no disponible</p>';
-                            break;
-                    }
-                ?>
+                    <?php
+                        switch($opcion){
+                            case 'SELECT':
+                                include('php/operaciones/consultar.php');
+                                include('formularios/operaciones/form_consultar.php');
+                                break;
+                            case 'UPDATE':
+                                include('php/operaciones/actualizar.php');
+                                include('formularios/operaciones/form_actualizar.php');
+                                break;
+                            case 'INSERT':
+                                include('php/operaciones/insertar.php');
+                                include('formularios/operaciones/form_insertar.php');
+                                break;
+                            case 'DELETE':
+                                include('php/operaciones/borrar.php');
+                                include('formularios/operaciones/form_borrar.php');
+                                break;
+                            default:
+                                echo '<p>Operacion no disponible</p>';
+                                break;
+                        }
+                    ?>
+                <?php endif; ?>
             <?php endif; ?>
         <?php endif ?>
     </main>
