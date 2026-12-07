@@ -26,7 +26,7 @@ if (isset($_POST['insertar'])) {
 
             echo "<p>Registro insertado correctamente.</p>";
         } catch (PDOException $e) {
-            echo "<p>Error al insertar: Llave duplicada, violación de restricción (CHECK/FK) o faltan permisos de INSERT.</p>";
+            echo "<p>Error al insertar: Llave duplicada, violación de restricción (CHECK/FK) o faltan permisos de INSERT " . $e->getMessage() . "</p>";
         }
     }
 }
