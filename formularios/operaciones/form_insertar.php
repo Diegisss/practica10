@@ -18,13 +18,13 @@
                 <?php if (in_array($col, ['id_usuario', 'id_usuario_estudiante', 'id_usuario_instructor'])): ?>
                     <input type="text" 
                            name="campos[<?php echo $col; ?>]" 
-                           pattern="[EIA][0-9]{8}" 
+                           pattern="[EIAeia][0-9]{8}" 
                            maxlength="9" 
                            placeholder="Ej. E24090897" 
-                           title="Debe iniciar con mayúscula E, I o A seguido de 8 números" 
+                           title="Debe iniciar con E, I o A seguido de 8 números" 
                            required>
 
-                <?php elseif ($col==='nombre_pila'): ?>
+                <?php elseif ($col === 'nombre_pila'): ?>
                     <input type="text" name="campos[<?php echo $col; ?>]" maxlength="20" required>
 
                 <?php elseif (in_array($col, ['apellido_pat', 'apellido_mat'])): ?>
@@ -52,11 +52,25 @@
                 <?php elseif ($col === 'semestre'): ?>
                     <input type="number" name="campos[<?php echo $col; ?>]" min="0" max="12" placeholder="0 - 12" required>
 
+                <?php elseif ($col === 'sueldo'): ?>
+                    <input type="number" name="campos[<?php echo $col; ?>]" min="9000" max="35000" placeholder="9000 - 35000 (opcional)">
+
                 <?php elseif ($col === 'costo'): ?>
-                    <input type="number" name="campos[<?php echo $col; ?>]" min="1500" max="4200" step="any" placeholder="1500 - 4200" required>
+                    <input type="number" name="campos[<?php echo $col; ?>]" min="1500" max="4200" placeholder="1500 - 4200" required>
 
                 <?php elseif ($col === 'duracion'): ?>
-                    <input type="number" name="campos[<?php echo $col; ?>]" min="1" placeholder="Horas" required>
+                    <select name="campos[<?php echo $col; ?>]" required>
+                        <option value="">-- Selecciona duración (horas) --</option>
+                        <option value="30">30</option>
+                        <option value="40">40</option>
+                        <option value="60">60</option>
+                        <option value="75">75</option>
+                        <option value="90">90</option>
+                        <option value="120">120</option>
+                    </select>
+
+                <?php elseif ($col === 'numorden'): ?>
+                    <input type="number" name="campos[<?php echo $col; ?>]" min="1" max="99" placeholder="1 - 99" required>
 
                 <?php elseif ($col === 'fecha'): ?>
                     <input type="date" name="campos[<?php echo $col; ?>]" required>
