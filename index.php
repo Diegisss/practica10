@@ -101,7 +101,7 @@
                 $opcion = $_POST['op'] ?? null;
             ?>
             <p>Operaciones disponibles: </p>
-            <form action="php/operaciones/procesarOperacion" method="post">
+            <form action="index.php" method="post">
                 <input type="hidden" name="tabla" value="<?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?>">
 
                 <?php if(!empty($permisos)): ?>
@@ -118,6 +118,27 @@
             <?php if($opcion): ?>
                 <p> Tabla: <?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?></p>
                 <p> operacion seleccionada: <?php echo htmlspecialchars($opcion, ENT_QUOTES, 'UTF-8'); ?> </p>
+
+                <?php
+                    switch($opcion){
+                        case 'SELECT':
+                            include('php/operaciones/consultar.php');
+                            break;
+                        case 'UPDATE':
+                            include('php/operaciones/actualizar.php');
+                            break;
+                        case 'INSERT':
+                            include('php/operaciones/insertar.php');
+                            break;
+                        case 'DELETE':
+                            include('php/operaciones/borrar.php');
+                            include('formularios/operaciones/form_borrar.php');
+                            break;
+                        default:
+                            echo '<p>Operacion no disponible</p>';
+                            break;
+                    }
+                ?>
             <?php endif; ?>
         <?php endif ?>
     </main>
