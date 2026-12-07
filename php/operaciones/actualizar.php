@@ -11,11 +11,22 @@ if (isset($_POST['btn_actualizar'])) {
 
     if (!empty($datosNuevos) && !empty($idParaWhere)) {
         try {
+            foreach (['nombre_pila', 'apellido_pat', 'apellido_mat', 'correo_elec', 'contrasena', 'especialidad'] as $campo) {
+                if (!empty($datosNuevos[$campo])) {
+                    $datosNuevos[$campo] = ucfirst(strtolower(trim($datosNuevos[$campo])));
+                }
+            }
+
+            if (!empty($datosNuevos['fecha']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $datosNuevos['fecha'])) {
+                $partes = explode('-', $datosNuevos['fecha']);
+                $datosNuevos['fecha'] = $partes[2] . '-' . $partes[1] . '-' . $partes[0];
+            }
+
             $setCampos = [];
             $valores = [];
             foreach ($datosNuevos as $col => $val) {
                 $setCampos[] = "$col = ?";
-                $valores[] = $val;
+                $valores[] = ($val === '') ? null : $val;
             }
 
             /**Posibles casos en las tablas */
@@ -44,18 +55,22 @@ if (isset($_POST['btn_actualizar'])) {
             } else {
                 // Caso genérico: saca la primera columna como PK
                 $stmMeta = $con->query("SELECT * FROM $tablaSeleccionada LIMIT 1");
-                $pkGen = array_keys($stmMeta->fetch(PDO::FETCH_ASSOC))[0];
-                $valores[] = $idParaWhere;
-                $sql = "UPDATE $tablaSeleccionada SET " . implode(', ', $setCampos) . " WHERE $pkGen = ?";
+                $filaMeta = $stmMeta->fetch(PDO::FETCH_ASSOC);
+                if ($filaMeta !== false) {
+                    $pkGen = array_keys($filaMeta)[0];
+                    $valores[] = $idParaWhere;
+                    $sql = "UPDATE $tablaSeleccionada SET " . implode(', ', $setCampos) . " WHERE $pkGen = ?";
+                }
             }
 
-            $stm = $con->prepare($sql);
-            $stm->execute($valores);
-
-            echo "<p>Registro actualizado correctamente.</p>";
+            if (isset($sql)) {
+                $stm = $con->prepare($sql);
+                $stm->execute($valores);
+                echo "<p>Registro actualizado correctamente.</p>";
+            }
             $idSeleccionado = '';
         } catch (PDOException $e) {
-            echo "<p>Error al actualizar el registro: Datos no válidos o faltan permisos.</p>";
+            echo "<p>Error al actualizar el registro: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . "</p>";
         }
     }
 }
@@ -86,12 +101,17 @@ if (!empty($idSeleccionado)) {
 
         } else {
             $stmMeta = $con->query("SELECT * FROM $tablaSeleccionada LIMIT 1");
-            $pkGen = array_keys($stmMeta->fetch(PDO::FETCH_ASSOC))[0];
-            $stm = $con->prepare("SELECT * FROM $tablaSeleccionada WHERE $pkGen = ?");
-            $stm->execute([$idSeleccionado]);
+            $filaMeta = $stmMeta->fetch(PDO::FETCH_ASSOC);
+            if ($filaMeta !== false) {
+                $pkGen = array_keys($filaMeta)[0];
+                $stm = $con->prepare("SELECT * FROM $tablaSeleccionada WHERE $pkGen = ?");
+                $stm->execute([$idSeleccionado]);
+            }
         }
 
-        $registroAEditar = $stm->fetch(PDO::FETCH_ASSOC);
+        if (isset($stm)) {
+            $registroAEditar = $stm->fetch(PDO::FETCH_ASSOC);
+        }
     } catch (PDOException $e) {
         echo "<p>Error al obtener el registro a editar.</p>";
     }
