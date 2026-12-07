@@ -11,7 +11,7 @@ if (!empty($tablaSeleccionada)) {
         $filas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         if (!empty($filas)) {
-            $columnas = array_keys($filas);
+            $columnas = array_keys($filas[0]);
         }
     } catch (PDOException $e) {
         echo "<p>Error al consultar la tabla (posiblemente falten permisos de SELECT).</p>";
