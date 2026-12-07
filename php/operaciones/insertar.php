@@ -7,6 +7,13 @@ if (isset($_POST['insertar'])) {
 
     if (!empty($datos)) {
         try {
+            
+            foreach (['nombre_pila', 'apellido_pat', 'apellido_mat'] as $campo) {
+                if (!empty($datos[$campo])) {
+                    $datos[$campo] = ucfirst(strtolower(trim($datos[$campo])));
+                }
+            }
+
             $columnasAInsertar = array_keys($datos);
             $valoresAInsertar = array_values($datos);
 
@@ -24,7 +31,6 @@ if (isset($_POST['insertar'])) {
     }
 }
 
-// 2. Obtener la lista de columnas de la tabla activa para armar el formulario
 $columnas = [];
 if (!empty($tablaSeleccionada)) {
     try {
