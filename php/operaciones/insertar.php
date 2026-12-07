@@ -7,12 +7,25 @@ if (isset($_POST['insertar'])) {
 
     if (!empty($datos)) {
         try {
-            
-            foreach (['nombre_pila', 'apellido_pat', 'apellido_mat', 'correo_elec', 'contrasena'] as $campo) {
+            foreach (['nombre_pila', 'apellido_pat', 'apellido_mat', 'correo_elec', 'contrasena', 'especialidad'] as $campo) {
                 if (!empty($datos[$campo])) {
                     $datos[$campo] = ucfirst(strtolower(trim($datos[$campo])));
                 }
             }
+
+            foreach (['id_usuario', 'id_usuario_estudiante', 'id_usuario_instructor', 'id_cat', 'id_curso', 'id_leccion'] as $campoId) {
+                if (!empty($datos[$campoId])) {
+                    $datos[$campoId] = strtoupper(trim($datos[$campoId]));
+                }
+            }
+            if (!empty($datos['fecha']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $datos['fecha'])) {
+                $partes = explode('-', $datos['fecha']);
+                $datos['fecha'] = $partes[2] . '-' . $partes[1] . '-' . $partes[0];
+            }
+
+            $datos = array_filter($datos, function ($val) {
+                return $val !== '';
+            });
 
             $columnasAInsertar = array_keys($datos);
             $valoresAInsertar = array_values($datos);
