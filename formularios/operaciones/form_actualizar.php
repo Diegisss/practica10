@@ -48,15 +48,94 @@
 
             <h3>Editando registro:</h3>
             <?php foreach ($registroAEditar as $columna => $valorActual): ?>
+                <?php
+                $valSeguro = htmlspecialchars((string)$valorActual, ENT_QUOTES, 'UTF-8');
+                $esPK = (
+                    ($tablaSeleccionada === 'inscripcion' && in_array($columna, ['id_usuario_estudiante', 'id_curso'])) ||
+                    ($tablaSeleccionada === 'leccion' && $columna === 'id_leccion') ||
+                    ($tablaSeleccionada === 'curso' && $columna === 'id_curso') ||
+                    ($tablaSeleccionada === 'categoria' && $columna === 'id_cat') ||
+                    (in_array($tablaSeleccionada, ['usuario', 'estudiante', 'instructor', 'administrador']) && $columna === 'id_usuario')
+                );
+                ?>
                 <div>
-                    <label><?php echo htmlspecialchars($columna, ENT_QUOTES, 'UTF-8'); ?>:</label>
-                    <input
-                        type="text"
-                        name="campos[<?php echo htmlspecialchars($columna, ENT_QUOTES, 'UTF-8'); ?>]"
-                        value="<?php echo htmlspecialchars((string)$valorActual, ENT_QUOTES, 'UTF-8'); ?>"
-                        required
-                    >
+                    <label><?php echo htmlspecialchars($columna, ENT_QUOTES, 'UTF-8'); ?>:</label><br>
+
+                    <?php if ($esPK): ?>
+                        <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" readonly>
+
+                    <?php elseif (in_array($columna, ['id_usuario', 'id_usuario_estudiante', 'id_usuario_instructor'])): ?>
+                        <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[EIA][0-9]{8}" maxlength="9" title="Debe iniciar con mayúscula E, I o A seguido de 8 números" required>
+
+                    <?php elseif ($columna === 'nombre_pila'): ?>
+                        <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" maxlength="20" required>
+
+                    <?php elseif (in_array($columna, ['apellido_pat', 'apellido_mat'])): ?>
+                        <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" maxlength="15" required>
+
+                    <?php elseif ($columna === 'correo_elec'): ?>
+                        <input type="email" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" maxlength="25" required>
+
+                    <?php elseif ($columna === 'contrasena'): ?>
+                        <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" maxlength="6" required>
+
+                    <?php elseif ($columna === 'carrera'): ?>
+                        <select name="campos[<?php echo $columna; ?>]" required>
+                            <?php foreach (['Sistemas computacionales', 'Bioquimica', 'Quimica', 'Civil', 'Electromecanica', 'Industrial', 'Turismo', 'Gestion empresarial'] as $opc): ?>
+                                <option value="<?php echo $opc; ?>" <?php echo ($valorActual === $opc) ? 'selected' : ''; ?>>
+                                    <?php echo $opc; ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+
+                    <?php elseif ($columna === 'semestre'): ?>
+                        <input type="number" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="0" max="12" required>
+
+                    <?php elseif ($columna === 'sueldo'): ?>
+                        <input type="number" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="9000" max="35000">
+
+                    <?php elseif ($columna === 'costo'): ?>
+                        <input type="number" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="1500" max="4200" required>
+
+                    <?php elseif ($columna === 'duracion'): ?>
+                        <select name="campos[<?php echo $columna; ?>]" required>
+                            <?php foreach ([30, 40, 60, 75, 90, 120] as $horas): ?>
+                                <option value="<?php echo $horas; ?>" <?php echo ((int)$valorActual === $horas) ? 'selected' : ''; ?>>
+                                    <?php echo $horas; ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+
+                    <?php elseif ($columna === 'numorden'): ?>
+                        <input type="number" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="1" max="99" required>
+
+                    <?php elseif ($columna === 'fecha'): ?>
+                        <?php
+                        $fechaInput = $valSeguro;
+                        if (preg_match('/^\d{2}-\d{2}-\d{4}$/', (string)$valorActual)) {
+                            $p = explode('-', (string)$valorActual);
+                            $fechaInput = $p[2] . '-' . $p[1] . '-' . $p[0];
+                        }
+                        ?>
+                        <input type="date" name="campos[<?php echo $columna; ?>]" value="<?php echo htmlspecialchars($fechaInput, ENT_QUOTES, 'UTF-8'); ?>" required>
+
+                    <?php elseif (in_array($columna, ['estado_actual', 'nota_calificacion'])): ?>
+                        <input type="number" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="0" max="100" required>
+
+                    <?php elseif ($columna === 'id_cat'): ?>
+                        <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="CAT[0-9]{2}" maxlength="5" title="Debe iniciar con CAT en mayúsculas seguido de 2 números" required>
+
+                    <?php elseif ($columna === 'id_curso'): ?>
+                        <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="C[0-9]{1,2}" maxlength="3" title="Debe iniciar con C mayúscula seguido de 1 o 2 números" required>
+
+                    <?php elseif ($columna === 'id_leccion'): ?>
+                        <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="LEC[1-9][0-9]?" maxlength="5" title="Debe iniciar con LEC en mayúsculas seguido de un número del 1 al 99" required>
+
+                    <?php else: ?>
+                        <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" required>
+                    <?php endif; ?>
                 </div>
+                <br>
             <?php endforeach; ?>
 
             <button type="submit" name="btn_actualizar">Guardar cambios</button>
