@@ -123,6 +123,7 @@
                     switch($opcion){
                         case 'SELECT':
                             include('php/operaciones/consultar.php');
+                            include('formularios/operaciones/form_consultar.php');
                             break;
                         case 'UPDATE':
                             include('php/operaciones/actualizar.php');
