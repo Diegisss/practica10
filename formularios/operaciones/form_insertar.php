@@ -25,10 +25,10 @@
                            required>
 
                 <?php elseif ($col==='nombre_pila'): ?>
-                    <input type="text" name="campos [<?php echo $col; ?>]" maxlength="20" required>
-                    
+                    <input type="text" name="campos[<?php echo $col; ?>]" maxlength="20" required>
+
                 <?php elseif (in_array($col, ['apellido_pat', 'apellido_mat'])): ?>
-                    <input type="text" name="campos [<?php echo $col; ?>]" maxlength="15" required>
+                    <input type="text" name="campos[<?php echo $col; ?>]" maxlength="15" required>
 
                 <?php elseif ($col === 'correo_elec'): ?>
                     <input type="email" name="campos[<?php echo $col; ?>]" maxlength="25" placeholder="usuario@gmail.com" required>
