@@ -75,7 +75,6 @@ if (isset($_POST['btn_actualizar'])) {
     }
 }
 
-// 2. Si el usuario eligió un registro para editar, consultamos sus datos actuales
 if (!empty($idSeleccionado)) {
     try {
         if ($tablaSeleccionada === 'inscripcion') {
