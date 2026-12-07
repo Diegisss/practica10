@@ -11,14 +11,13 @@
     $con = $conexion->openConnection();
 
     $usuarioActual = $_SESSION['usuario'];
-    $filtroBitacora = ($usuarioActual === 'a24090897') ? "" : " AND p.table_name <> 'bitacora'";
 
     $consulta = "SELECT p.table_name, t.table_type, string_agg(p.privilege_type, ', ') AS privilegios FROM information_schema.table_privileges p, information_schema.tables t
                 WHERE p.table_name = t.table_name
                 AND p.table_schema = t.table_schema
                 AND p.grantee = CURRENT_USER
                 AND p.table_schema = 'public'
-                $filtroBitacora
+                AND p.table_name <> 'bitacora'
                 AND p.privilege_type IN('SELECT', 'INSERT', 'DELETE', 'UPDATE')
                 GROUP BY p.table_name, t.table_type ORDER BY p.table_name";
 
@@ -85,6 +84,16 @@
                     <p> No cuentas con privilegios sobre las vistas </p>
                 <?php endif; ?>
             </section>
+            <?php if($usuarioActual === 'a24090897'): ?>
+                <section>
+                    <h3>Consultar Bitácora</h3>
+                    <form action="index.php" method="post">
+                        <button type="submit" name="tabla" value="bitacora" class="cerrar">
+                            Bitácora
+                        </button>
+                    </form>
+                </section>
+            <?php endif; ?>
         <?php else: ?>
             <form action="index.php" method="post">
                 <button type="submit" class="cerrar">volver</button>
@@ -92,14 +101,17 @@
             <h3>Tabla u objeto de informacion seleccionado: </h3>
 
             <?php 
-                $permisos = '';
-                foreach($todo as $i){
-                    if($i['table_name'] === $tablaSeleccionada){
-                        $permisos = $i['privilegios'];
-                        break;
+                $listaPermisos = [];
+                if ($tablaSeleccionada === 'bitacora' && $usuarioActual === 'a24090897') {
+                    $listaPermisos = ['CONSULTAR', 'RECUPERAR'];
+                } else {
+                    foreach($todo as $i){
+                        if($i['table_name'] === $tablaSeleccionada){
+                            $listaPermisos = !empty($i['privilegios']) ? explode(', ', $i['privilegios']) : [];
+                            break;
+                        }
                     }
                 }
-                $listaPermisos = !empty($permisos) ? explode(', ', $permisos) : [];
                 $opcion = $_POST['op'] ?? null;
             ?>
             <p>Operaciones disponibles: </p>
