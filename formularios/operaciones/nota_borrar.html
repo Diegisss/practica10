@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota de Eliminación</title>
+</head>
+<body>
+    <h4>Nota importante antes de eliminar</h4>
+    <p>
+        Antes de borrar un registro (por ejemplo, un <strong>usuario</strong> o un <strong>curso</strong>),
+        verifica que no esté asociado a otra tabla. Si tiene registros relacionados,
+        la base de datos impedirá el borrado para mantener la integridad referencial.
+    </p>
+    <p><strong>Recomendación:</strong> elimina primero los registros hijos:</p>
+    <ul>
+        <li>Para borrar un <strong>usuario</strong>: borra primero su registro en <code>estudiante</code>, <code>instructor</code> o <code>administrador</code>.</li>
+        <li>Para borrar un <strong>estudiante</strong>: borra primero sus registros en <code>inscripcion</code>.</li>
+        <li>Para borrar un <strong>curso</strong>: borra primero sus registros en <code>leccion</code> e <code>inscripcion</code>.</li>
+        <li>Para borrar una <strong>categoria</strong> o un <strong>instructor</strong>: borra primero los registros asociados en <code>curso</code>.</li>
+    </ul>
+</body>
+</html>
