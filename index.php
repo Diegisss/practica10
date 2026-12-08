@@ -1,4 +1,4 @@
-<script src="js/num_orden.js"></script>
+<script src="js/num_orden.js" defer></script>
 
 <?php
     session_start();
