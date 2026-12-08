@@ -1,6 +1,6 @@
 <?php
 $db = 'PlataformaOnline_DiegoJaimes';
-$host = '127.0.0.1';
+$host = 'localhost';
 $usuario = 'a24090897';
 $contra = 'a24090897.BD.';
 $rolesDe = ['usuario1' => 'sin permisos asignados', 'usuario2' => 'sin permisos asignados'];
@@ -9,7 +9,7 @@ try{
     $con = new PDO("pgsql:host=$host;dbname=$db", $usuario, $contra);
     $con->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    $stm = $con->prepare("SELECT DISTINCT privilege_type FROM information_schema.role_table_grants WHERE grantee = ? AND table_schema = 'public' AND table_name <> 'bitacora' AND privilege_type IN ('SELECT', 'INSERT', 'UPDATE', 'DELETE'");
+    $stm = $con->prepare("SELECT DISTINCT privilege_type FROM information_schema.role_table_grants WHERE grantee = ? AND table_schema = 'public' AND table_name <> 'bitacora' AND privilege_type IN ('SELECT', 'INSERT', 'UPDATE', 'DELETE')");
     foreach(['usuario1', 'usuario2'] as $usuario){
         $stm->execute([$usuario]);
         $permisos = $stm->fetchAll(PDO::FETCH_COLUMN);
@@ -27,7 +27,7 @@ try{
             }
         }
         if(!empty($nombresComunes)){
-            $rolesDe[$permiso] = implode(', ', $nombresComunes);
+            $rolesDe[$usuario] = implode(', ', $nombresComunes);
         }
     }
 }catch(PDOException $e){
