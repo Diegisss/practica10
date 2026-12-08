@@ -1,3 +1,5 @@
+<script src="js/num_orden.js"></script>
+
 <?php
     session_start();
 
