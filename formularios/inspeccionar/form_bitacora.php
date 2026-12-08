@@ -23,7 +23,7 @@ $Operaciones = ['INSERT', 'DELETE', 'UPDATE', 'SELECT'];
         <?php endforeach; ?>
     </select>
 
-
+    <label> Y Filtrar por Operacion </label>
     <select name="operacion_filtro">
         <option value="">-- Todas las operaciones --</option>
         <?php foreach ($Operaciones as $op): ?>
