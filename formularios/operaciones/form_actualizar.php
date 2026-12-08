@@ -28,12 +28,14 @@
             <?php else: ?>
                 <?php foreach ($filas as $f): ?>
                     <?php
-                    $llave = array_keys($f)[0];
+                    $columnas = array_keys($f);
+                    $llave = $columnas[0];
                     $valor = (string)$f[$llave];
+                    $extra = isset($columnas[1]) ? ' - ' . (string)$f[$columnas[1]]:'';
                     ?>
                     <option value="<?php echo htmlspecialchars($valor, ENT_QUOTES, 'UTF-8'); ?>"
                         <?php echo ($idSeleccionado === $valor) ? 'selected' : ''; ?>>
-                        <?php echo htmlspecialchars($llave, ENT_QUOTES, 'UTF-8'); ?>: <?php echo htmlspecialchars($valor, ENT_QUOTES, 'UTF-8'); ?>
+                        <?php echo htmlspecialchars($valor . $extra, ENT_QUOTES, 'UTF-8'); ?>
                     </option>
                 <?php endforeach; ?>
             <?php endif; ?>
