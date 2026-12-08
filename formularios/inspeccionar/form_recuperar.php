@@ -5,7 +5,7 @@
 <h2>Recuperar registro desde la Bitácora</h2>
 
 <?php if (!empty($filas)): ?>
-    <form action="index.php" method="post" onsubmit="return confirm('¿Estás seguro de que deseas recuperar este registro? Si tiene registros dependientes en otras tablas, la base de datos podría rechazar la operación.');">
+    <form action="index.php" method="post" id="form_recuperar">
         <input type="hidden" name="tabla" value="bitacora">
         <input type="hidden" name="op" value="RECUPERAR">
 
