@@ -1,3 +1,7 @@
+<head>
+    <script src="../../js/num_orden.js" defer></script>
+</head>
+
 <?php
 /** @var string $tablaSeleccionada */
 /** @var array $columnas */
@@ -8,6 +12,13 @@
 <?php if ($tablaSeleccionada === 'leccion'): ?>
     <p><strong>Nota:</strong> El <strong>id_leccion</strong> es unico (<code>LEC1</code> a <code>LEC99</code>, sin cero a la izquierda) y no se repite entre cursos, ademas el número de lección dentro de cada curso se controla con <strong>numorden</strong> (único por curso), en título y contenido usa solo letras, números y espacios (sin acentos ni signos).</p>
 <?php endif; ?>
+<br>
+
+<?php if (!empty($leccionesUsadas)): ?>
+    <p><strong>IDs de lección ya usados:</strong> <?php echo htmlspecialchars(implode(', ', $leccionesUsadas), ENT_QUOTES, 'UTF-8'); ?></p>
+<?php endif; ?>
+
+<br>
 
 <?php if (!empty($columnas)): ?>
     <form action="index.php" method="post">
@@ -108,6 +119,10 @@
 
                 <?php elseif ($col === 'numorden'): ?>
                     <input type="number" name="campos[<?php echo $col; ?>]" min="1" max="99" placeholder="1 - 99" required>
+                    
+                    <?php if ($tablaSeleccionada === 'leccion'): ?>
+                        <br><small id="info_numorden">Selecciona un curso para ver sus números de orden ocupados.</small>
+                    <?php endif; ?>
 
                 <?php elseif ($col === 'fecha'): ?>
                     <input type="date" name="campos[<?php echo $col; ?>]" required>
@@ -131,10 +146,10 @@
 
                 <?php elseif ($col === 'id_curso'): ?>
                     <?php if (in_array($tablaSeleccionada, ['leccion', 'inscripcion']) && !empty($opcionesCursos)): ?>
-                        <select name="campos[<?php echo $col; ?>]" required>
+                        <select name="campos[<?php echo $col; ?>]" id="select_id_curso" required>
                             <option value="">-- Selecciona un curso --</option>
                             <?php foreach ($opcionesCursos as $cur): ?>
-                                <option value="<?php echo htmlspecialchars($cur['id_curso'], ENT_QUOTES, 'UTF-8'); ?>">
+                                <option value="<?php echo htmlspecialchars($cur['id_curso'], ENT_QUOTES, 'UTF-8'); ?>" data-ordenes="<?php echo htmlspecialchars(implode(', ', $ordenesPorCurso[$cur['id_curso']] ?? []), ENT_QUOTES, 'UTF-8'); ?>">
                                     <?php echo htmlspecialchars($cur['id_curso'] . ' - ' . $cur['titulocur'], ENT_QUOTES, 'UTF-8'); ?>
                                 </option>
                             <?php endforeach; ?>
