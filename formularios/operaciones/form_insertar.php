@@ -15,14 +15,47 @@
             <div>
                 <label><?php echo htmlspecialchars($col, ENT_QUOTES, 'UTF-8'); ?>:</label><br>
 
-                <?php if (in_array($col, ['id_usuario', 'id_usuario_estudiante', 'id_usuario_instructor'])): ?>
-                    <input type="text" 
-                           name="campos[<?php echo $col; ?>]" 
-                           pattern="[EIAeia][0-9]{8}" 
-                           maxlength="9" 
-                           placeholder="Ej. E24090897" 
-                           title="Debe iniciar con E, I o A seguido de 8 números" 
-                           required>
+                <?php if ($col === 'id_usuario'): ?>
+                    <?php if (in_array($tablaSeleccionada, ['estudiante', 'instructor', 'administrador']) && !empty($opcionesUsuarios)): ?>
+                        <select name="campos[<?php echo $col; ?>]" required>
+                            <option value="">-- Selecciona un usuario --</option>
+                            <?php foreach ($opcionesUsuarios as $u): ?>
+                                <option value="<?php echo htmlspecialchars($u['id_usuario'], ENT_QUOTES, 'UTF-8'); ?>">
+                                    <?php echo htmlspecialchars($u['id_usuario'] . ' - ' . $u['nombre_pila'] . ' ' . $u['apellido_pat'], ENT_QUOTES, 'UTF-8'); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    <?php else: ?>
+                        <input type="text" name="campos[<?php echo $col; ?>]" pattern="[EIA][0-9]{8}" maxlength="9" placeholder="Ej. E24090897" title="Debe iniciar con mayúscula E, I o A seguido de 8 números" required>
+                    <?php endif; ?>
+
+                <?php elseif ($col === 'id_usuario_instructor'): ?>
+                    <?php if (!empty($opcionesInstructores)): ?>
+                        <select name="campos[<?php echo $col; ?>]" required>
+                            <option value="">-- Selecciona un instructor --</option>
+                            <?php foreach ($opcionesInstructores as $inst): ?>
+                                <option value="<?php echo htmlspecialchars($inst['id_usuario'], ENT_QUOTES, 'UTF-8'); ?>">
+                                    <?php echo htmlspecialchars($inst['id_usuario'] . ' - ' . $inst['especialidad'], ENT_QUOTES, 'UTF-8'); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    <?php else: ?>
+                        <input type="text" name="campos[<?php echo $col; ?>]" pattern="I[0-9]{8}" maxlength="9" placeholder="Ej. I19090622" title="Debe iniciar con mayúscula I seguido de 8 números" required>
+                    <?php endif; ?>
+
+                <?php elseif ($col === 'id_usuario_estudiante'): ?>
+                    <?php if (!empty($opcionesEstudiantes)): ?>
+                        <select name="campos[<?php echo $col; ?>]" required>
+                            <option value="">-- Selecciona un estudiante --</option>
+                            <?php foreach ($opcionesEstudiantes as $est): ?>
+                                <option value="<?php echo htmlspecialchars($est['id_usuario'], ENT_QUOTES, 'UTF-8'); ?>">
+                                    <?php echo htmlspecialchars($est['id_usuario'] . ' - ' . $est['carrera'], ENT_QUOTES, 'UTF-8'); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    <?php else: ?>
+                        <input type="text" name="campos[<?php echo $col; ?>]" pattern="E[0-9]{8}" maxlength="9" placeholder="Ej. E24090897" title="Debe iniciar con mayúscula E seguido de 8 números" required>
+                    <?php endif; ?>
 
                 <?php elseif ($col === 'nombre_pila'): ?>
                     <input type="text" name="campos[<?php echo $col; ?>]" maxlength="20" required>
@@ -79,10 +112,32 @@
                     <input type="number" name="campos[<?php echo $col; ?>]" min="0" max="100" placeholder="0 - 100" required>
 
                 <?php elseif ($col === 'id_cat'): ?>
-                    <input type="text" name="campos[<?php echo $col; ?>]" maxlength="5" placeholder="Ej. CAT01" required>
+                    <?php if ($tablaSeleccionada === 'curso' && !empty($opcionesCategorias)): ?>
+                        <select name="campos[<?php echo $col; ?>]" required>
+                            <option value="">-- Selecciona una categoría --</option>
+                            <?php foreach ($opcionesCategorias as $cat): ?>
+                                <option value="<?php echo htmlspecialchars($cat['id_cat'], ENT_QUOTES, 'UTF-8'); ?>">
+                                    <?php echo htmlspecialchars($cat['id_cat'] . ' - ' . $cat['nombrecat'], ENT_QUOTES, 'UTF-8'); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    <?php else: ?>
+                        <input type="text" name="campos[<?php echo $col; ?>]" pattern="CAT[0-9]{2}" maxlength="5" placeholder="Ej. CAT01" title="Debe iniciar con CAT en mayúsculas seguido de 2 números" required>
+                    <?php endif; ?>
 
                 <?php elseif ($col === 'id_curso'): ?>
-                    <input type="text" name="campos[<?php echo $col; ?>]" maxlength="3" placeholder="Ej. C01" required>
+                    <?php if (in_array($tablaSeleccionada, ['leccion', 'inscripcion']) && !empty($opcionesCursos)): ?>
+                        <select name="campos[<?php echo $col; ?>]" required>
+                            <option value="">-- Selecciona un curso --</option>
+                            <?php foreach ($opcionesCursos as $cur): ?>
+                                <option value="<?php echo htmlspecialchars($cur['id_curso'], ENT_QUOTES, 'UTF-8'); ?>">
+                                    <?php echo htmlspecialchars($cur['id_curso'] . ' - ' . $cur['titulocur'], ENT_QUOTES, 'UTF-8'); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    <?php else: ?>
+                        <input type="text" name="campos[<?php echo $col; ?>]" pattern="C[0-9]{1,2}" maxlength="3" placeholder="Ej. C01" title="Debe iniciar con C mayúscula seguido de 1 o 2 números" required>
+                    <?php endif; ?>
 
                 <?php elseif ($col === 'id_leccion'): ?>
                     <input type="text" name="campos[<?php echo $col; ?>]" maxlength="5" placeholder="Ej. LEC1" required>
