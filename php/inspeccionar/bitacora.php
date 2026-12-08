@@ -7,10 +7,10 @@ $columnas = [];
 
 try {
     if (!empty($tablaFiltro)) {
-        $stm = $con->prepare("SELECT * FROM consultar_bitacora(?)");
+        $stm = $con->prepare("SELECT * FROM consultar_bitacora(?) ORDER BY codbit DESC");
         $stm->execute([$tablaFiltro]);
     } else {
-        $stm = $con->query("SELECT * FROM consultar_bitacora()");
+        $stm = $con->query("SELECT * FROM consultar_bitacora() ORDER BY codbit DESC");
     }
 
     $filas = $stm->fetchAll(PDO::FETCH_ASSOC);
