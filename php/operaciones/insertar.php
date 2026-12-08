@@ -39,7 +39,25 @@ if (isset($_POST['insertar'])) {
 
             echo "<p>Registro insertado correctamente.</p>";
         } catch (PDOException $e) {
-            echo "<p>Error al insertar: Llave duplicada, violación de restricción (CHECK/FK) o faltan permisos de INSERT " . $e->getMessage() . "</p>";
+            $msg = $e->getMessage();
+
+            if ($e->getCode() === '23505') {
+                if (strpos($msg, 'unico_curso_numorden') !== false) {
+                    echo "<p><strong>Error al insertar:</strong> Ese curso ya tiene una lección con ese número de orden (<strong>numorden</strong>). Elige otro número.</p>";
+                } elseif (strpos($msg, 'correo_elec') !== false) {
+                    echo "<p><strong>Error al insertar:</strong> Ese correo electrónico ya está registrado.</p>";
+                } else {
+                    echo "<p><strong>Error al insertar:</strong> Ya existe un registro con esa llave primaria (ID duplicado).</p>";
+                }
+            } elseif ($e->getCode() === '23503') {
+                echo "<p><strong>Error al insertar:</strong> El registro relacionado (llave foránea) no existe.</p>";
+            } elseif ($e->getCode() === '23514') {
+                echo "<p><strong>Error al insertar:</strong> Algún dato no cumple con el formato o rango permitido (restricción CHECK).</p>";
+            } elseif ($e->getCode() === '42501') {
+                echo "<p><strong>Error al insertar:</strong> No tienes permisos suficientes para insertar en esta tabla.</p>";
+            } else {
+                echo "<p>Error al insertar el registro.</p>";
+            }
         }
     }
 }
