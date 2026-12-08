@@ -2,7 +2,9 @@
 /** @var array $filas */
 /** @var array $columnas */
 /** @var string $tablaFiltro */
+/** @var string $operacionFiltro */
 $tablasBD = ['usuario', 'estudiante', 'instructor', 'administrador', 'categoria', 'curso', 'leccion', 'inscripcion'];
+$Operaciones = ['INSERT', 'DELETE', 'UPDATE', 'SELECT'];
 ?>
 
 <h2>Consultar Bitácora</h2>
@@ -17,6 +19,16 @@ $tablasBD = ['usuario', 'estudiante', 'instructor', 'administrador', 'categoria'
         <?php foreach ($tablasBD as $t): ?>
             <option value="<?php echo $t; ?>" <?php echo ($tablaFiltro === $t) ? 'selected' : ''; ?>>
                 <?php echo $t; ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+
+
+    <select name="operacion_filtro">
+        <option value="">-- Todas las operaciones --</option>
+        <?php foreach ($Operaciones as $op): ?>
+            <option value="<?php echo $op; ?>" <?php echo ($operacionFiltro === $op) ? 'selected' : ''; ?>>
+                <?php echo $op; ?>
             </option>
         <?php endforeach; ?>
     </select>
