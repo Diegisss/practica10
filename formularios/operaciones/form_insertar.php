@@ -5,6 +5,10 @@
 
 <h2>Insertar nuevo registro en la tabla: <?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?></h2>
 
+<?php if ($tablaSeleccionada === 'leccion'): ?>
+    <p><strong>Nota:</strong> El <strong>id_leccion</strong> es unico (<code>LEC1</code> a <code>LEC99</code>, sin cero a la izquierda) y no se repite entre cursos, ademas el número de lección dentro de cada curso se controla con <strong>numorden</strong> (único por curso), en título y contenido usa solo letras, números y espacios (sin acentos ni signos).</p>
+<?php endif; ?>
+
 <?php if (!empty($columnas)): ?>
     <form action="index.php" method="post">
         <input type="hidden" name="tabla" value="<?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?>">
@@ -140,8 +144,14 @@
                     <?php endif; ?>
 
                 <?php elseif ($col === 'id_leccion'): ?>
-                    <input type="text" name="campos[<?php echo $col; ?>]" maxlength="5" placeholder="Ej. LEC1" required>
+                    <input type="text" name="campos[<?php echo $col; ?>]" pattern="LEC[1-9][0-9]?" maxlength="5" placeholder="Ej. LEC1" title="Debe iniciar con LEC seguido de un número del 1 al 99 (sin cero a la izquierda)" required>
 
+                <?php elseif ($col === 'titulolecci'): ?>
+                    <input type="text" name="campos[<?php echo $col; ?>]" maxlength="60" pattern="[A-Za-z0-9 ]+" placeholder="Solo letras, números y espacios (sin acentos)" title="Solo letras sin acentos, números y espacios un max de 60" required>
+
+                <?php elseif ($col === 'contenido'): ?>
+                    <input type="text" name="campos[<?php echo $col; ?>]" maxlength="80" pattern="[A-Za-z0-9 ]+" placeholder="Solo letras, números y espacios (sin acentos)" title="Solo letras sin acentos, números y espacios, un max de 80" required>
+                
                 <?php else: ?>
                     <input type="text" name="campos[<?php echo $col; ?>]" required>
                 <?php endif; ?>
