@@ -123,4 +123,22 @@ try {
 } catch (PDOException $e) {
     echo "<p>Error al cargar registros de la tabla.</p>";
 }
+/*lista desplegable para mis llaves foraneas*/
+$opcionesCategorias = [];
+$opcionesInstructores = [];
+$opcionesCursos = [];
+
+if ($tablaSeleccionada === 'curso') {
+    try {
+        $opcionesCategorias = $con->query("SELECT id_cat, nombrecat FROM categoria ORDER BY id_cat")->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {}
+
+    try {
+        $opcionesInstructores = $con->query("SELECT id_usuario, especialidad FROM instructor ORDER BY id_usuario")->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {}
+} elseif ($tablaSeleccionada === 'leccion') {
+    try {
+        $opcionesCursos = $con->query("SELECT id_curso, titulocur FROM curso ORDER BY id_curso")->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {}
+}
 ?>
