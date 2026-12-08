@@ -1,7 +1,3 @@
-<head>
-    <script src="../../js/num_orden.js" defer></script>
-</head>
-
 <?php
 /** @var string $tablaSeleccionada */
 /** @var array $columnas */
