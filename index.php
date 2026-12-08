@@ -1,5 +1,3 @@
-<script src="js/num_orden.js" defer></script>
-
 <?php
     session_start();
 
@@ -43,6 +41,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel</title>
     <link rel="stylesheet" href="css/panel.css">
+    <script src="js/num_orden.js" defer></script>
 </head>
 <body>
     <header class="barra-superior">
