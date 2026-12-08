@@ -83,6 +83,8 @@ $opcionesCategorias = [];
 $opcionesInstructores = [];
 $opcionesCursos = [];
 $opcionesEstudiantes = [];
+$leccionesUsadas = [];
+$ordenesPorCurso = [];
 
 if ($tablaSeleccionada === 'estudiante') {
     try {
@@ -111,6 +113,14 @@ if ($tablaSeleccionada === 'estudiante') {
 } elseif ($tablaSeleccionada === 'leccion') {
     try {
         $opcionesCursos = $con->query("SELECT id_curso, titulocur FROM curso ORDER BY id_curso")->fetchAll(PDO::FETCH_ASSOC);
+    }catch(PDOException $e){}
+    try{
+        $leccionesUsadas = $con->query("SELECT id_leccion FROM leccion ORDER BY LENGTH(id_leccion), id_leccion")->fetchAll(PDO::FETCH_COLUMN);
+
+        $resOrden = $con->query("SELECT id_curso, numorden FROM leccion ORDER BY id_curso, numorden")->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($resOrden as $filaOrd) {
+            $ordenesPorCurso[$filaOrd['id_curso']][] = $filaOrd['numorden'];
+        }
     } catch (PDOException $e) {}
 
 } elseif ($tablaSeleccionada === 'inscripcion') {
