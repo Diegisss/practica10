@@ -84,7 +84,6 @@
                 <section>
                     <h3>Administrar permisos</h3>
                     <form action ="index.php" method="post">
-                        <input type="hidden" name="op" value="PERMISOS">
                         <button type="submit" name="tabla" value="permisos" class="cerrar">
                             Matriz de autorizacion
                         </button>
