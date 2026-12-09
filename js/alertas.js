@@ -2,7 +2,7 @@ function contraIncorrecta(){
     let contras, usuario, contra;
 
     contras = {
-        'administrador':'a24090897.BD.',
+        'a24090897':'a24090897.BD.',
         'usuario1':'usuario1.BD.',
         'usuario2':'usuario2.BD.',
     };
