@@ -8,25 +8,27 @@
     <script src="../../js/alertas.js" defer></script>
     <link rel="stylesheet" href="../../css/login.css">
 </head>
-<body>
+<body style="background-color: #f2f0e9;">
     <div class="seccion">
         <h1>Iniciar Sesion</h1>
-        <form action="../../php/autorizacion/procesarLogin.php" method="post" onsubmit="return contraIncorrecta()">
-            <div class="campo">
-                <label for="usuario">Usuario</label>
-                <select id="usuario" name="usuario" required>
-                    <option value="" disabled selected>Selecciona un usuario</option>
-                    <option value="a24090897">a24090897 (administrador)</option>
-                    <option value="usuario1">usuario1</option>
-                    <option value="usuario2">usuario2</option>
-                </select>
+        <form action="../../php/autorizacion/procesarLogin.php" method="post" style="background-color: azure;" onsubmit="return contraIncorrecta()">
+            <div class="contorno">
+                <div class="campo">
+                    <label for="usuario">Usuario</label>
+                    <select id="usuario" name="usuario" required>
+                        <option value="" disabled selected>Selecciona un usuario</option>
+                        <option value="a24090897">a24090897 (administrador)</option>
+                        <option value="usuario1">usuario1</option>
+                        <option value="usuario2">usuario2</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="contrasena">Contraseña</label>
+                    <input type="password" id="contrasena" name="contra" required>
+                    <button type="button" id="ver" class="btn-ver" onclick="cambiar()">ver</button>
+                </div>
+                <button type="submit" class="acceder">Acceder</button>
             </div>
-            <div class="campo">
-                <label for="contrasena">Contraseña</label>
-                <input type="password" id="contrasena" name="contra" required>
-                <button type="button" id="ver" class="btn-ver" onclick="cambiar()">ver</button>
-            </div>
-            <button type="submit" class="acceder">Acceder</button>
         </form>
     </div>
 
