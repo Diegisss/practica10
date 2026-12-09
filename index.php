@@ -163,6 +163,10 @@
                                 include('php/inspeccionar/recuperar.php');
                                 include('formularios/inspeccionar/form_recuperar.php');
                                 break;
+                            case 'PERMISOS':
+                                include('php/inspeccionar/permisos.php');
+                                include('formularios/inspeccionar/form_permisos.php');
+                                break;
                             default:
                                 echo '<p>Operacion no disponible</p>';
                                 break;
