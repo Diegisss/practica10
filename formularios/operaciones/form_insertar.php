@@ -79,6 +79,7 @@
 
                 <?php elseif ($col === 'contrasena'): ?>
                     <input type="password" name="campos[<?php echo $col; ?>]" maxlength="6" placeholder="Máx. 6 caracteres" required>
+                    <button type="button" id="ver" class="btn-ver" onclick="cambiar()">ver</button>
 
                 <?php elseif ($col === 'carrera'): ?>
                     <select name="campos[<?php echo $col; ?>]" required>
