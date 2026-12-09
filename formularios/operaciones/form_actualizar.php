@@ -93,7 +93,8 @@
                         <input type="email" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" maxlength="25" required>
 
                     <?php elseif ($columna === 'contrasena'): ?>
-                        <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" maxlength="6" required>
+                        <input type="password" id="contrasena" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" maxlength="6" required>
+                        <button type="button" id="ver" class="btn-ver" onclick="cambiar()">ver</button>
 
                     <?php elseif ($columna === 'carrera'): ?>
                         <select name="campos[<?php echo $columna; ?>]" required>
