@@ -17,6 +17,7 @@
                 AND p.table_schema = t.table_schema
                 AND p.grantee = CURRENT_USER
                 AND p.table_schema = 'public'
+                AND t.table_type = 'BASE TABLE'
                 AND p.table_name <> 'bitacora'
                 AND p.privilege_type IN('SELECT', 'INSERT', 'DELETE', 'UPDATE')
                 GROUP BY p.table_name, t.table_type ORDER BY p.table_name";
@@ -71,20 +72,6 @@
                     <p>No cuentas con privilegios sobre las tablas</p>
                 <?php endif; ?>
             </section>
-            <section>
-                <h3>Vistas(en mantenimiento hasta 2029)</h3>
-                <?php if(!empty($vistas)): ?>
-                    <form action="index.php" method="post">
-                        <?php foreach ($vistas as $filas): ?>
-                            <button type="submit" name="tabla" value="<?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>" class="cerrar">
-                                <?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8'); ?>
-                            </button>
-                        <?php endforeach; ?>
-                    </form>
-                <?php else: ?>
-                    <p> No cuentas con privilegios sobre las vistas </p>
-                <?php endif; ?>
-            </section>
             <?php if($usuarioActual === 'a24090897'): ?>
                 <section>
                     <h3>Consultar Bitácora</h3>
@@ -94,7 +81,17 @@
                         </button>
                     </form>
                 </section>
+                <section>
+                    <h3>Administrar permisos</h3>
+                    <form action ="index.php" method="post">
+                        <input type="hidden" name="op" value="PERMISOS">
+                        <button type="submit" name="tabla" value="permisos" class="cerrar">
+                            Matriz de autorizacion
+                        </button>
+                    </form>
+                </section>
             <?php endif; ?>
+
         <?php else: ?>
             <form action="index.php" method="post">
                 <button type="submit" class="cerrar">volver</button>
