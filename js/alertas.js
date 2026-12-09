@@ -14,6 +14,10 @@ function contraIncorrecta(){
         alert("Aun no elige un usuario");
         return false;
     }
+    if(!contra){
+        alert("Aun no escribe la contraseña");
+        return false;
+    }
     if(contra!== contras[usuario]){
         alert("La contraseña es incorrecta");
         return false;
