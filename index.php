@@ -102,7 +102,10 @@
                 $listaPermisos = [];
                 if ($tablaSeleccionada === 'bitacora' && $usuarioActual === 'a24090897') {
                     $listaPermisos = ['CONSULTAR', 'RECUPERAR'];
-                } else {
+                } elseif($tablaSeleccionada === 'permisos' && $usuarioActual === 'a24090897'){
+                    $listaPermisos = ['PERMISOS'];
+                }
+                 else {
                     foreach($todo as $i){
                         if($i['table_name'] === $tablaSeleccionada){
                             $listaPermisos = !empty($i['privilegios']) ? explode(', ', $i['privilegios']) : [];
