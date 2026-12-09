@@ -10,7 +10,7 @@
 <body>
     <div class="seccion">
         <h1>Iniciar Sesion</h1>
-        <form action="../../php/autorizacion/procesarLogin.php" method="post">
+        <form action="../../php/autorizacion/procesarLogin.php" method="post" onsubmit="return contraIncorrecta()">
             <div class="campo">
                 <label for="usuario">Usuario</label>
                 <select id="usuario" name="usuario" required>
