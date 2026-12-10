@@ -44,6 +44,7 @@
     <link rel="stylesheet" href="css/panel.css">
     <script src="js/num_orden.js" defer></script>
     <script src="js/evento.js" defer></script>
+    <script src="js/reglas.js" defer></script>
 </head>
 <body>
     <header class="barra-superior">
