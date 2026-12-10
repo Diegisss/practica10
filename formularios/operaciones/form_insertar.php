@@ -162,7 +162,10 @@
                     </div>
 
                 <?php elseif ($col === 'costo'): ?>
-                    <input type="number" name="campos[<?php echo $col; ?>]" min="1500" max="4200" placeholder="1500 - 4200" required>
+                    <input type="number" id="costo" name="campos[<?php echo $col; ?>]" min="1500" max="4200" placeholder="1500 - 4200" autocomplete="off" required>
+                    <div id="reglas-costo" class="caja-reglas">
+                        <p id="r-cos-rango">❌ Número entero entre 1500 y 4200</p>
+                    </div>
 
                 <?php elseif ($col === 'duracion'): ?>
                     <select name="campos[<?php echo $col; ?>]" required>
@@ -243,8 +246,19 @@
                         <?php endif; ?>
 
                     <?php else: ?>
-                        <input type="text" name="campos[<?php echo $col; ?>]" pattern="C[0-9]{1,2}" maxlength="3" placeholder="Ej. C01" title="Debe iniciar con C mayúscula seguido de 1 o 2 números" required>
+                        <input type="text" id="id_curso" name="campos[<?php echo $col; ?>]" pattern="C[0-9]{1,2}" maxlength="3" placeholder="Ej. C01" autocomplete="off" required>
+                        <div id="reglas-id_curso" class="caja-reglas">
+                            <p id="r-cur-ini">❌ Inicia con C en mayúscula</p>
+                            <p id="r-cur-num">❌ Seguido de 1 o 2 dígitos (C01, C99 o tambien C1)</p>
+                        </div>
                     <?php endif; ?>
+                
+                <?php elseif ($col === 'titulocur'): ?>
+                    <input type="text" id="titulocur" name="campos[<?php echo $col; ?>]" pattern="[A-Za-z ]+" maxlength="60" placeholder="Ej. Fundamentos de Programacion" autocomplete="off" required>
+                    <div id="reglas-titulocur" class="caja-reglas">
+                        <p id="r-tcur-char">❌ Solo letras (sin acentos ni ñ) y espacios</p>
+                        <p id="r-tcur-len">❌ Entre 1 y 60 caracteres</p>
+                    </div>
 
                 <?php elseif ($col === 'id_leccion'): ?>
                     <input type="text" id="id_leccion" name="campos[<?php echo $col; ?>]" pattern="LEC[1-9][0-9]?" maxlength="5" placeholder="Ej. LEC1" autocomplete="off" required>
