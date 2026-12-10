@@ -34,6 +34,15 @@ if (isset($_POST['insertar'])) {
                     }
                 }
             }
+
+            /*para validar el correo */
+            if ($tablaSeleccionada === 'usuario' && !empty($datos['correo_elec'])) {
+                if (!filter_var($datos['correo_elec'], FILTER_VALIDATE_EMAIL)) {
+                    echo "<p><strong>Error al insertar:</strong> El correo electrónico no tiene un formato válido (ej. Diego12@gmail.com).</p>";
+                    $datos = [];
+                }
+            }
+
             if(!empty($datos)){
                 $columnasAInsertar = array_keys($datos);
                 $valoresAInsertar = array_values($datos);
