@@ -16,10 +16,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (regla.validar(valor)) {
                     p.classList.add('cumplido');
-                    p.textContent = '✅ ' + regla.texto;
+                    p.innerHTML = '<img src="images/reglas/bien.png" class="icono-regla" alt="bien"> ' + regla.texto;
                 } else {
                     p.classList.remove('cumplido');
-                    p.textContent = '❌ ' + regla.texto;
+                    p.innerHTML = '<img src="images/reglas/mal.png" class="icono-regla" alt="bien"> ' + regla.texto;
                 }
             });
 
