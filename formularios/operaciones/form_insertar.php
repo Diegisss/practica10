@@ -14,8 +14,11 @@
 <?php endif; ?>
 <br>
 
-<?php if (!empty($leccionesUsadas)): ?>
-    <p><strong>IDs de lección ya usados:</strong> <?php echo htmlspecialchars(implode(', ', $leccionesUsadas), ENT_QUOTES, 'UTF-8'); ?></p>
+<?php if (!empty($idsUsados)): ?>
+    <div class="ids-usados">
+        <strong>IDs ya usados en <?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?>:</strong>
+        <?php echo htmlspecialchars(implode(', ', $idsUsados), ENT_QUOTES, 'UTF-8'); ?>
+    </div>
 <?php endif; ?>
 
 <br>
