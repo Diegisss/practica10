@@ -11,10 +11,8 @@ if (isset($_POST['btn_actualizar'])) {
 
     if (!empty($datosNuevos) && !empty($idParaWhere)) {
         try {
-            foreach (['nombre_pila', 'apellido_pat', 'apellido_mat', 'correo_elec', 'contrasena', 'especialidad'] as $campo) {
-                if (!empty($datosNuevos[$campo])) {
-                    $datosNuevos[$campo] = ucfirst(strtolower(trim($datosNuevos[$campo])));
-                }
+            foreach ($datosNuevos as $clave => $valor) {
+                $datosNuevos[$clave] = trim($valor);
             }
 
             if (!empty($datosNuevos['fecha']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $datosNuevos['fecha'])) {
