@@ -176,7 +176,10 @@
                     </select>
 
                 <?php elseif ($col === 'numorden'): ?>
-                    <input type="number" name="campos[<?php echo $col; ?>]" min="1" max="99" placeholder="1 - 99" required>
+                    <input type="number" id="numorden"name="campos[<?php echo $col; ?>]" min="1" max="99" placeholder="1 - 99" autocomplete="off" required>
+                    <div id="reglas-numorden" class="caja-reglas">
+                        <p id="r-ord-rango">❌ Número entero entre 1 y 99 (sin repetir en el mismo curso)</p>
+                    </div>
                     
                     <?php if ($tablaSeleccionada === 'leccion'): ?>
                         <br><small id="info_numorden">Selecciona un curso para ver sus números de orden ocupados.</small>
@@ -222,26 +225,46 @@
 
                 <?php elseif ($col === 'id_curso'): ?>
                     <?php if (in_array($tablaSeleccionada, ['leccion', 'inscripcion']) && !empty($opcionesCursos)): ?>
-                        <select name="campos[<?php echo $col; ?>]" id="select_id_curso" required>
-                            <option value="">-- Selecciona un curso --</option>
-                            <?php foreach ($opcionesCursos as $cur): ?>
-                                <option value="<?php echo htmlspecialchars($cur['id_curso'], ENT_QUOTES, 'UTF-8'); ?>" data-ordenes="<?php echo htmlspecialchars(implode(', ', $ordenesPorCurso[$cur['id_curso']] ?? []), ENT_QUOTES, 'UTF-8'); ?>">
-                                    <?php echo htmlspecialchars($cur['id_curso'] . ' - ' . $cur['titulocur'], ENT_QUOTES, 'UTF-8'); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
+                        <?php if(!empty($opcionesCursos)): ?>
+                            <select name="campos[<?php echo $col; ?>]" id="select_id_curso" required>
+                                <option value="">-- Selecciona un curso --</option>
+                                <?php foreach ($opcionesCursos as $cur): ?>
+                                    <option value="<?php echo htmlspecialchars($cur['id_curso'], ENT_QUOTES, 'UTF-8'); ?>" data-ordenes="<?php echo htmlspecialchars(implode(', ', $ordenesPorCurso[$cur['id_curso']] ?? []), ENT_QUOTES, 'UTF-8'); ?>">
+                                        <?php echo htmlspecialchars($cur['id_curso'] . ' - ' . $cur['titulocur'], ENT_QUOTES, 'UTF-8'); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        <?php else: 
+                            $sinOpciones = true; ?>
+                            <p>No se pueden ingresar registros en <?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?>
+                            no hya cursos disponibles en la tabla <strong>curso</strong>. Registra primero uno en la tabla <strong>curso</strong>
+                            </p>
+                        <?php endif; ?>
+
                     <?php else: ?>
                         <input type="text" name="campos[<?php echo $col; ?>]" pattern="C[0-9]{1,2}" maxlength="3" placeholder="Ej. C01" title="Debe iniciar con C mayúscula seguido de 1 o 2 números" required>
                     <?php endif; ?>
 
                 <?php elseif ($col === 'id_leccion'): ?>
-                    <input type="text" name="campos[<?php echo $col; ?>]" pattern="LEC[1-9][0-9]?" maxlength="5" placeholder="Ej. LEC1" title="Debe iniciar con LEC seguido de un número del 1 al 99 (sin cero a la izquierda)" required>
+                    <input type="text" id="id_leccion" name="campos[<?php echo $col; ?>]" pattern="LEC[1-9][0-9]?" maxlength="5" placeholder="Ej. LEC1" autocomplete="off" required>
+                    <div id="reglas-id_leccion" class="caja-reglas">
+                        <p id="r-lec-ini">❌ Inicia con LEC en mayúsculas</p>
+                        <p id="r-lec-num">❌ Seguido de un número del 1 al 99 sin cero a la izquierda (ej. LEC1, LEC23)</p>
+                    </div>
 
                 <?php elseif ($col === 'titulolecci'): ?>
-                    <input type="text" name="campos[<?php echo $col; ?>]" maxlength="60" pattern="[A-Za-z0-9 ]+" placeholder="Solo letras, números y espacios (sin acentos)" title="Solo letras sin acentos, números y espacios un max de 60" required>
+                    <input type="text" id="titulolecci" name="campos[<?php echo $col; ?>]" maxlength="60" pattern="[A-Za-z0-9 ]+" placeholder="Ej. Python para todos edicion 9" autocomplete="off" required>
+                    <div id="reglas-titulolecci" class="caja-reglas">
+                        <p id="r-tlec-char">❌ Solo letras (sin acentos ni ñ), números y espacios</p>
+                        <p id="r-tlec-len">❌ Entre 1 y 60 caracteres</p>
+                    </div>
 
                 <?php elseif ($col === 'contenido'): ?>
-                    <input type="text" name="campos[<?php echo $col; ?>]" maxlength="80" pattern="[A-Za-z0-9 ]+" placeholder="Solo letras, números y espacios (sin acentos)" title="Solo letras sin acentos, números y espacios, un max de 80" required>
+                    <input type="text" id="contenido" name="campos[<?php echo $col; ?>]" maxlength="80" pattern="[A-Za-z0-9 ]+" placeholder="Ej. 50 paginas de estudio en HTML" autocomplete="off" required>
+                    <div id="reglas-contenido" class="caja-reglas">
+                        <p id="r-cont-char">❌ Solo letras (sin acentos ni ñ), números y espacios</p>
+                        <p id="r-cont-len">❌ Entre 1 y 80 caracteres</p>
+                    </div>
                 
                 <?php else: ?>
                     <input type="text" name="campos[<?php echo $col; ?>]" required>
