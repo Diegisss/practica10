@@ -1,17 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     function activarReglas(idInput, idCaja, reglas, callbackExtra) {
-        const input = document.getElementById(idInput);
-        const caja = document.getElementById(idCaja);
+        let input = document.getElementById(idInput);
+        let caja = document.getElementById(idCaja);
         if (!input || !caja) return;
 
         input.addEventListener('focus', () => caja.style.display = 'block');
         input.addEventListener('blur', () => caja.style.display = 'none');
 
         input.addEventListener('input', () => {
-            const valor = input.value;
+            let valor = input.value;
             reglas.forEach(regla => {
-                const p = document.getElementById(regla.id);
+                let p = document.getElementById(regla.id);
                 if (!p) return;
 
                 if (regla.validar(valor)) {
@@ -25,6 +25,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (callbackExtra) callbackExtra(valor);
         });
+    }
+
+    function obtenerOrdenesOcupados(){
+        let selectCurso = document.getElementById('select_id_curso');
+        if(!selectCurso || !selectCurso.value) return [];
+        let opcion = selectCurso.options[selectCurso.selectedIndex];
+        let raw = opcion.dataset.ordenes || '';
+        return raw ? raw.split(',').map(n => n.trim()) : [];
     }
     /*aqui comienzan las restricciones de mi tabla usuario */
 
@@ -49,20 +57,20 @@ document.addEventListener('DOMContentLoaded', () => {
             texto: '4 dígitos de registro entre 0001 y 1700',
             validar: v => {
                 if (!/^[EIA][0-9]{2}09[0-9]{4}$/.test(v)) return false;
-                const num = parseInt(v.slice(5, 9), 10);
+                let num = parseInt(v.slice(5, 9), 10);
                 return num >= 1 && num <= 1700;
             }
         }
     ], (valor) => {
-        const preview = document.getElementById('preview-id_usuario');
+        let preview = document.getElementById('preview-id_usuario');
         if (!preview) return;
 
-        const roles = { E: 'Estudiante', I: 'Instructor', A: 'Administrador' };
+        let roles = { E: 'Estudiante', I: 'Instructor', A: 'Administrador' };
 
-        const rol = roles[valor[0]] || '?';
-        const anio = valor.length >= 3 ? '20' + valor.slice(1, 3) : '??';
-        const plantel = valor.length >= 5 ? valor.slice(3, 5) : '??';
-        const registro = valor.length === 9 ? valor.slice(5, 9) : '????';
+        let rol = roles[valor[0]] || '?';
+        let anio = valor.length >= 3 ? '20' + valor.slice(1, 3) : '??';
+        let plantel = valor.length >= 5 ? valor.slice(3, 5) : '??';
+        let registro = valor.length === 9 ? valor.slice(5, 9) : '????';
 
         preview.textContent = `Desglose: ${rol} | Año: ${anio} | Plantel: ${plantel} | Registro: ${registro}`;
     });
@@ -158,8 +166,8 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'r-sem-rango',
             texto: 'Ingrese el semestre que está cursando (número entero del 0 al 12)',
             validar: v => {
-                const val = v.trim();
-                const num = Number(val);
+                let val = v.trim();
+                let num = Number(val);
                 return val !== '' && Number.isInteger(num) && num >= 0 && num <= 12;
             }
         }
@@ -189,9 +197,9 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'r-sue-rango',
             texto: 'Opcional (por defecto 12000) o número entero entre 9000 y 35000',
             validar: v => {
-                const val = v.trim();
+                let val = v.trim();
                 if (val === '') return true;
-                const num = Number(val);
+                let num = Number(val);
                 return Number.isInteger(num) && num >= 9000 && num <= 35000;
             }
         }
@@ -283,11 +291,38 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'r-ord-rango',
             texto: 'Número entero entre 1 y 99 (sin repetir en el mismo curso)',
             validar: v => {
-                const val = v.trim();
-                const num = Number(val);
+                let val = v.trim();
+                let num = Number(val);
                 return val !== '' && Number.isInteger(num) && num >= 1 && num <= 99;
             }
+        },
+        {
+            id: 'r-ord-unico',
+            texto: 'No esta repetido en el curso seleccionado',
+            validar: v =>{
+                let val = v.trim();
+                if(val === '') return false;
+                return !obtenerOrdenesOcupados().includes(val);
+            }
         }
-    ]);
+    ], (valor)=>{
+        let inputOrden = document.getElementById('numorden');
+        if(!inputOrden) return;
 
+        let val = valor.trim();
+        if(val !== '' && obtenerOrdenesOcupados().includes(val)){
+            inputOrden.setCustomValidity('Este numero de orden ya esta ocupado en el curso seleccionado');
+        }else{
+            inputOrden.setCustomValidity('');
+        }
+    });
+
+    let selectCurso = document.getElementById('select_id_curso');
+    let inputNumOrden = document.getElementById('numorden');
+
+    if(selectCurso && inputNumOrden){
+        selectCurso.addEventListener('change', () => {
+            inputNumOrden.dispatchEvent(new Event('input'));
+        });
+    }
 });
