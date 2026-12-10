@@ -152,5 +152,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ]);
 
+    /*Aqui empiezan las restricciones de mi tabla estudiante */
+    activarReglas('semestre', 'reglas-semestre', [
+        {
+            id: 'r-sem-rango',
+            texto: 'Ingrese el semestre que está cursando (número entero del 0 al 12)',
+            validar: v => {
+                const val = v.trim();
+                const num = Number(val);
+                return val !== '' && Number.isInteger(num) && num >= 0 && num <= 12;
+            }
+        }
+    ]);
 
 });
