@@ -191,9 +191,18 @@
 
                 <?php elseif ($col === 'fecha'): ?>
                     <input type="date" name="campos[<?php echo $col; ?>]" required>
+                
+                <?php elseif ($col === 'estado_actual'): ?>
+                    <input type="number" id="estado_actual" name="campos[<?php echo $col; ?>]" min="0" max="100" placeholder="0-100" autocomplete="off" required>
+                    <div id="reglas-estado_actual" class="caja-reglas">
+                        <p id="r-est-rango">❌ Número entero entre 0 y 100 (avance del estudiante)</p>
+                    </div>
 
-                <?php elseif (in_array($col, ['estado_actual', 'nota_calificacion'])): ?>
-                    <input type="number" name="campos[<?php echo $col; ?>]" min="0" max="100" placeholder="0 - 100" required>
+                <?php elseif ($col === 'nota_calificacion'): ?>
+                    <input type="number" id="nota_calificacion" name="campos[<?php echo $col; ?>]" min="0" max="100" placeholder="0 - 100" autocomplete="off" required>
+                    <div id="reglas-nota_calificacion" class="caja-reglas">
+                        <p id="r-not-rango">❌ Número entero entre 0 y 100 (70-100 aprobatoria, 0-69 reprobatoria)</p>
+                    </div>
 
                 <?php elseif ($col === 'id_cat'): ?>
                     <?php if ($tablaSeleccionada === 'curso' && !empty($opcionesCategorias)): ?>
