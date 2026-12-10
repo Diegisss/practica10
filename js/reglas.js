@@ -165,4 +165,36 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ]);
 
+    /*comienzan las restricciones de mi tabla instructor */
+    activarReglas('especialidad', 'reglas-especialidad', [
+        {
+            id: 'r-esp-ini',
+            texto: 'Inicia con una letra mayúscula',
+            validar: v => /^[A-Z]/.test(v)
+        },
+        {
+            id: 'r-esp-char',
+            texto: 'Solo letras minúsculas y espacios después (sin acentos ni ñ)',
+            validar: v => /^[A-Z][a-z ]*$/.test(v)
+        },
+        {
+            id: 'r-esp-len',
+            texto: 'Entre 1 y 40 caracteres',
+            validar: v => v.length >= 1 && v.length <= 40
+        }
+    ]);
+
+    activarReglas('sueldo', 'reglas-sueldo', [
+        {
+            id: 'r-sue-rango',
+            texto: 'Opcional (por defecto 12000) o número entero entre 9000 y 35000',
+            validar: v => {
+                const val = v.trim();
+                if (val === '') return true;
+                const num = Number(val);
+                return Number.isInteger(num) && num >= 9000 && num <= 35000;
+            }
+        }
+    ]);
+
 });
