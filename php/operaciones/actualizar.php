@@ -15,58 +15,67 @@ if (isset($_POST['btn_actualizar'])) {
                 $datosNuevos[$clave] = trim($valor);
             }
 
-            if (!empty($datosNuevos['fecha']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $datosNuevos['fecha'])) {
-                $partes = explode('-', $datosNuevos['fecha']);
-                $datosNuevos['fecha'] = $partes[2] . '-' . $partes[1] . '-' . $partes[0];
-            }
-
-            $setCampos = [];
-            $valores = [];
-            foreach ($datosNuevos as $col => $val) {
-                $setCampos[] = "$col = ?";
-                $valores[] = ($val === '') ? null : $val;
-            }
-
-            /**Posibles casos en las tablas */
-            if ($tablaSeleccionada === 'inscripcion') {
-                list($estudiante, $curso) = explode('|', $idParaWhere);
-                $valores[] = $estudiante;
-                $valores[] = $curso;
-                $sql = "UPDATE inscripcion SET " . implode(', ', $setCampos) . " WHERE id_usuario_estudiante = ? AND id_curso = ?";
-
-            } elseif ($tablaSeleccionada === 'leccion') {
-                $valores[] = $idParaWhere;
-                $sql = "UPDATE leccion SET " . implode(', ', $setCampos) . " WHERE id_leccion = ?";
-
-            } elseif ($tablaSeleccionada === 'curso') {
-                $valores[] = $idParaWhere;
-                $sql = "UPDATE curso SET " . implode(', ', $setCampos) . " WHERE id_curso = ?";
-
-            } elseif (in_array($tablaSeleccionada, ['usuario', 'estudiante', 'instructor', 'administrador'])) {
-                $valores[] = $idParaWhere;
-                $sql = "UPDATE $tablaSeleccionada SET " . implode(', ', $setCampos) . " WHERE id_usuario = ?";
-
-            } elseif ($tablaSeleccionada === 'categoria') {
-                $valores[] = $idParaWhere;
-                $sql = "UPDATE categoria SET " . implode(', ', $setCampos) . " WHERE id_cat = ?";
-
-            } else {
-                // Caso genérico: saca la primera columna como PK
-                $stmMeta = $con->query("SELECT * FROM $tablaSeleccionada LIMIT 1");
-                $filaMeta = $stmMeta->fetch(PDO::FETCH_ASSOC);
-                if ($filaMeta !== false) {
-                    $pkGen = array_keys($filaMeta)[0];
-                    $valores[] = $idParaWhere;
-                    $sql = "UPDATE $tablaSeleccionada SET " . implode(', ', $setCampos) . " WHERE $pkGen = ?";
+            if ($tablaSeleccionada === 'usuario' && !empty($datosNuevos['correo_elec'])) {
+                if (!filter_var($datosNuevos['correo_elec'], FILTER_VALIDATE_EMAIL)) {
+                    echo "<p><strong>Error al actualizar:</strong> El correo electrónico no tiene un formato válido (ej. Diego12@gmail.com).</p>";
+                    $datosNuevos = [];
                 }
             }
 
-            if (isset($sql)) {
-                $stm = $con->prepare($sql);
-                $stm->execute($valores);
-                echo "<p>Registro actualizado correctamente.</p>";
+            if(!empty($datosNuevos)){
+                if (!empty($datosNuevos['fecha']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $datosNuevos['fecha'])) {
+                    $partes = explode('-', $datosNuevos['fecha']);
+                    $datosNuevos['fecha'] = $partes[2] . '-' . $partes[1] . '-' . $partes[0];
+                }
+
+                $setCampos = [];
+                $valores = [];
+                foreach ($datosNuevos as $col => $val) {
+                    $setCampos[] = "$col = ?";
+                    $valores[] = ($val === '') ? null : $val;
+                }
+
+                /**Posibles casos en las tablas */
+                if ($tablaSeleccionada === 'inscripcion') {
+                    list($estudiante, $curso) = explode('|', $idParaWhere);
+                    $valores[] = $estudiante;
+                    $valores[] = $curso;
+                    $sql = "UPDATE inscripcion SET " . implode(', ', $setCampos) . " WHERE id_usuario_estudiante = ? AND id_curso = ?";
+
+                } elseif ($tablaSeleccionada === 'leccion') {
+                    $valores[] = $idParaWhere;
+                    $sql = "UPDATE leccion SET " . implode(', ', $setCampos) . " WHERE id_leccion = ?";
+
+                } elseif ($tablaSeleccionada === 'curso') {
+                    $valores[] = $idParaWhere;
+                    $sql = "UPDATE curso SET " . implode(', ', $setCampos) . " WHERE id_curso = ?";
+
+                } elseif (in_array($tablaSeleccionada, ['usuario', 'estudiante', 'instructor', 'administrador'])) {
+                    $valores[] = $idParaWhere;
+                    $sql = "UPDATE $tablaSeleccionada SET " . implode(', ', $setCampos) . " WHERE id_usuario = ?";
+
+                } elseif ($tablaSeleccionada === 'categoria') {
+                    $valores[] = $idParaWhere;
+                    $sql = "UPDATE categoria SET " . implode(', ', $setCampos) . " WHERE id_cat = ?";
+
+                } else {
+                    // Caso genérico: saca la primera columna como PK
+                    $stmMeta = $con->query("SELECT * FROM $tablaSeleccionada LIMIT 1");
+                    $filaMeta = $stmMeta->fetch(PDO::FETCH_ASSOC);
+                    if ($filaMeta !== false) {
+                        $pkGen = array_keys($filaMeta)[0];
+                        $valores[] = $idParaWhere;
+                        $sql = "UPDATE $tablaSeleccionada SET " . implode(', ', $setCampos) . " WHERE $pkGen = ?";
+                    }
+                }
+
+                if (isset($sql)) {
+                    $stm = $con->prepare($sql);
+                    $stm->execute($valores);
+                    echo "<p>Registro actualizado correctamente.</p>";
+                }
+                $idSeleccionado = '';
             }
-            $idSeleccionado = '';
         } catch (PDOException $e) {
             echo "<p>Error al actualizar el registro: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . "</p>";
         }
