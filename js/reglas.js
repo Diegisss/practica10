@@ -197,4 +197,45 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ]);
 
+    /* comienzan las restricciones de mi tabla categoria */
+
+    activarReglas('id_cat', 'reglas-id_cat', [
+        {
+            id: 'r-cat-ini',
+            texto: 'Inicia con CAT en mayúsculas',
+            validar: v => /^CAT/.test(v)
+        },
+        {
+            id: 'r-cat-num',
+            texto: 'Seguido de exactamente 2 dígitos (ej. CAT01)',
+            validar: v => /^CAT[0-9]{2}$/.test(v)
+        }
+    ]);
+
+    activarReglas('nombrecat', 'reglas-nombrecat', [
+        {
+            id: 'r-ncat-char',
+            texto: 'Solo letras (sin acentos ni ñ) y espacios',
+            validar: v => /^[A-Za-z ]+$/.test(v)
+        },
+        {
+            id: 'r-ncat-len',
+            texto: 'Entre 1 y 50 caracteres',
+            validar: v => v.length >= 1 && v.length <= 50
+        }
+    ]);
+
+    activarReglas('descripcion', 'reglas-descripcion', [
+        {
+            id: 'r-desc-char',
+            texto: 'Solo letras (sin acentos ni ñ), números y espacios',
+            validar: v => /^[A-Za-z0-9 ]+$/.test(v)
+        },
+        {
+            id: 'r-desc-len',
+            texto: 'Entre 1 y 100 caracteres',
+            validar: v => v.length >= 1 && v.length <= 100
+        }
+    ]);
+
 });
