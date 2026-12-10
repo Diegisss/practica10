@@ -7,17 +7,10 @@ if (isset($_POST['insertar'])) {
 
     if (!empty($datos)) {
         try {
-            foreach (['nombre_pila', 'apellido_pat', 'apellido_mat', 'correo_elec', 'contrasena', 'especialidad'] as $campo) {
-                if (!empty($datos[$campo])) {
-                    $datos[$campo] = ucfirst(strtolower(trim($datos[$campo])));
-                }
+            foreach($datos as $clave => $valor){
+                $datos[$clave] = trim($valor);
             }
 
-            foreach (['id_usuario', 'id_usuario_estudiante', 'id_usuario_instructor', 'id_cat', 'id_curso', 'id_leccion'] as $campoId) {
-                if (!empty($datos[$campoId])) {
-                    $datos[$campoId] = strtoupper(trim($datos[$campoId]));
-                }
-            }
             if (!empty($datos['fecha']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $datos['fecha'])) {
                 $partes = explode('-', $datos['fecha']);
                 $datos['fecha'] = $partes[2] . '-' . $partes[1] . '-' . $partes[0];
@@ -27,17 +20,33 @@ if (isset($_POST['insertar'])) {
                 return $val !== '';
             });
 
-            $columnasAInsertar = array_keys($datos);
-            $valoresAInsertar = array_values($datos);
+            if ($tablaSeleccionada === 'usuario' && !empty($datos['id_usuario'])) {
+                $numRegistro = (int) substr($datos['id_usuario'], 5, 4);
 
-            $camposSQL = implode(', ', $columnasAInsertar);
-            $placeholders = implode(', ', array_fill(0, count($columnasAInsertar), '?'));
+                if ($numRegistro < 1 || $numRegistro > 1700) {
+                    echo "<p><strong>Error al insertar:</strong> El número de registro (últimos 4 dígitos) debe estar entre 0001 y 1700.</p>";
+                    $datos = [];
+                } else {
+                    $totalUsr = (int) $con->query("SELECT COUNT(*) FROM usuario")->fetchColumn();
+                    if ($totalUsr >= 1700) {
+                        echo "<p><strong>Límite alcanzado:</strong> Ya existen 1700 usuarios registrados.</p>";
+                        $datos = [];
+                    }
+                }
+            }
+            if(!empty($datos)){
+                $columnasAInsertar = array_keys($datos);
+                $valoresAInsertar = array_values($datos);
 
-            $sql = "INSERT INTO $tablaSeleccionada ($camposSQL) VALUES ($placeholders)";
-            $stm = $con->prepare($sql);
-            $stm->execute($valoresAInsertar);
+                $camposSQL = implode(', ', $columnasAInsertar);
+                $placeholders = implode(', ', array_fill(0, count($columnasAInsertar), '?'));
 
-            echo "<p>Registro insertado correctamente.</p>";
+                $sql = "INSERT INTO $tablaSeleccionada ($camposSQL) VALUES ($placeholders)";
+                $stm = $con->prepare($sql);
+                $stm->execute($valoresAInsertar);
+
+                echo "<p>Registro insertado correctamente.</p>";
+            }
         } catch (PDOException $e) {
             $msg = $e->getMessage();
 
@@ -85,8 +94,14 @@ $opcionesCursos = [];
 $opcionesEstudiantes = [];
 $leccionesUsadas = [];
 $ordenesPorCurso = [];
+$totalUsuarios = 0;
 
-if ($tablaSeleccionada === 'estudiante') {
+if ($tablaSeleccionada === 'usuario') {
+    try {
+        $totalUsuarios = (int) $con->query("SELECT COUNT(*) FROM usuario")->fetchColumn();
+    } catch (PDOException $e) {}
+
+} elseif ($tablaSeleccionada === 'estudiante') {
     try {
         $opcionesUsuarios = $con->query("SELECT id_usuario, nombre_pila, apellido_pat FROM usuario WHERE id_usuario LIKE 'E%' AND id_usuario NOT IN (SELECT id_usuario FROM estudiante) ORDER BY id_usuario")->fetchAll(PDO::FETCH_ASSOC);
     } catch (PDOException $e) {}
