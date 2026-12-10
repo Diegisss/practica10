@@ -5,6 +5,10 @@
 
 <h2>Insertar nuevo registro en la tabla: <?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?></h2>
 
+<?php if($tablaSeleccionada === 'usuario'): ?>
+    <p><strong>Tabla Usuario:</strong> <?php echo $totalUsuarios; ?> / 1700 usuarios registrados.</p>
+<?php endif; ?>
+
 <?php if ($tablaSeleccionada === 'leccion'): ?>
     <p><strong>Nota:</strong> El <strong>id_leccion</strong> es unico (<code>LEC1</code> a <code>LEC99</code>, sin cero a la izquierda) y no se repite entre cursos, ademas el número de lección dentro de cada curso se controla con <strong>numorden</strong> (único por curso), en título y contenido usa solo letras, números y espacios (sin acentos ni signos).</p>
 <?php endif; ?>
@@ -37,7 +41,15 @@
                             <?php endforeach; ?>
                         </select>
                     <?php else: ?>
-                        <input type="text" name="campos[<?php echo $col; ?>]" pattern="[EIA][0-9]{8}" maxlength="9" placeholder="Ej. E24090897" title="Debe iniciar con mayúscula E, I o A seguido de 8 números" required>
+                        <input type="text" id="id_usuario" name="campos[<?php echo $col; ?>]" pattern="[EIA][0-9]{2}09[0-9]{4}" maxlength="9" placeholder="Ej. E24090897" autocomplete="off" required>
+                        <div id="reglas-id_usuario" class="caja-reglas">
+                            <p id="r-rol">❌ Inicia con E (Estudiante), I (Instructor) o A (Admin)</p>
+                            <p id="r-anio">❌ 2 dígitos del año de ingreso (ej. 24, 23, 22, 25, 26)</p>
+                            <p id="r-plantel">❌ Número de plantel fijo: 09</p>
+                            <p id="r-registro">❌ 4 dígitos de registro entre 0001 y 1700</p>
+                            <hr>
+                            <p id="preview-id_usuario" class="preview-id">Desglose: escribe tu matrícula...</p>
+                        </div>
                     <?php endif; ?>
 
                 <?php elseif ($col === 'id_usuario_instructor'): ?>
@@ -69,17 +81,44 @@
                     <?php endif; ?>
 
                 <?php elseif ($col === 'nombre_pila'): ?>
-                    <input type="text" name="campos[<?php echo $col; ?>]" maxlength="20" required>
+                    <input type="text" id="nombre_pila" name="campos[<?php echo $col; ?>]" pattern="[A-Za-z .]+" maxlength="20" placeholder="Ej. Ma. Guadalupe" autocomplete="off" required>
+                    <div id="reglas-nombre_pila" class="caja-reglas">
+                        <p id="r-nom-char">❌ Solo letras (sin acentos ni ñ), espacios y puntos</p>
+                        <p id="r-nom-len">❌ Entre 1 y 20 caracteres</p>
+                    </div>
 
-                <?php elseif (in_array($col, ['apellido_pat', 'apellido_mat'])): ?>
-                    <input type="text" name="campos[<?php echo $col; ?>]" maxlength="15" required>
+                <?php elseif ($col === 'apellido_pat'): ?>
+                    <input type="text" id="apellido_pat" name="campos[<?php echo $col; ?>]" pattern="[A-Za-z .]+" maxlength="15" placeholder="Ej. Jaimes" autocomplete="off" required>
+                    <div id="reglas-apellido_pat" class="caja-reglas">
+                        <p id="r-pat-char">❌ Solo letras (sin acentos ni ñ), espacios y puntos</p>
+                        <p id="r-pat-len">❌ Entre 1 y 15 caracteres</p>
+                    </div>
+
+                <?php elseif ($col === 'apellido_mat'): ?>
+                    <input type="text" id="apellido_mat" name="campos[<?php echo $col; ?>]" pattern="[A-Za-z .]+" maxlength="15" placeholder="Ej. Escobar" autocomplete="off" required>
+                    <div id="reglas-apellido_mat" class="caja-reglas">
+                        <p id="r-mat-char">❌ Solo letras (sin acentos ni ñ), espacios y puntos</p>
+                        <p id="r-mat-len">❌ Entre 1 y 15 caracteres</p>
+                    </div>
 
                 <?php elseif ($col === 'correo_elec'): ?>
-                    <input type="email" name="campos[<?php echo $col; ?>]" maxlength="25" placeholder="usuario@gmail.com" required>
+                    <input type="text" id="correo_elec" name="campos[<?php echo $col; ?>]" pattern="[A-Z][a-z0-9]*@[a-z0-9.-]+\.[a-z]+" maxlength="25" placeholder="Ej. Diego12@gmail.com" autocomplete="off" required>
+                    <div id="reglas-correo_elec" class="caja-reglas">
+                        <p id="r-cor-ini">❌ Inicia con una letra mayuscula</p>
+                        <p id="r-cor-fmt">❌ Formato válido con @ y dominio (ej. @gmail.com)</p>
+                        <p id="r-cor-len">❌ Máximo 25 caracteres</p>
+                    </div>
 
                 <?php elseif ($col === 'contrasena'): ?>
-                    <input type="password" id = "contrasena" name="campos[<?php echo $col; ?>]" maxlength="6" placeholder="Máx. 6 caracteres" required>
+                    <input type="password" id="contrasena" name="campos[<?php echo $col; ?>]" pattern="[A-Z][a-z0-9]{5}" minlength="6" maxlength="6" placeholder="Ej. Dego12" autocomplete="off" required>
                     <button type="button" id="ver" class="btn-ver" onclick="cambiar()">ver</button>
+                    <div id="reglas-contrasena" class="caja-reglas">
+                        <p id="r-pas-len">❌ Exactamente 6 caracteres</p>
+                        <p id="r-pas-ini">❌ Inicia con una letra mayuscula</p>
+                        <p id="r-pas-min">❌ Contiene al menos una letra minuscula más</p>
+                        <p id="r-pas-num">❌ Contiene al menos un número (0-9)</p>
+                        <p id="r-pas-alfa">❌ Solo minúsculas y números después de la primera letra</p>
+                    </div>
 
                 <?php elseif ($col === 'carrera'): ?>
                     <select name="campos[<?php echo $col; ?>]" required>
