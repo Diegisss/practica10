@@ -10,7 +10,7 @@
 
         <h2>Selecciona el registro que deseas eliminar:</h2>
         <select name="valor_borrado" required>
-            <option value="">Elije un registro </option>
+            <option value="">Elige un registro </option>
             <?php if ($tablaSeleccionada === 'inscripcion'): ?>
                 <?php foreach ($filas as $f): ?>
                     <?php $llave_compuesta = $f['id_usuario_estudiante'] . '|' . $f['id_curso']; ?>
@@ -20,10 +20,14 @@
                 <?php endforeach; ?>
             <?php else: ?>
                 <?php foreach ($filas as $f): ?>
-                    <?php $llave = array_keys($f)[0];
-                    $valor = $f[$llave]; ?>
+                    <?php
+                    $columnas = array_keys($f);
+                    $llave = $columnas[0];
+                    $valor = (string)$f[$llave];
+                    $extra = isset($columnas[1]) ? ' - ' . (string)$f[$columnas[1]]:'';
+                    ?>
                     <option value="<?php echo htmlspecialchars($valor, ENT_QUOTES, 'UTF-8'); ?>">
-                        <?php echo htmlspecialchars($llave, ENT_QUOTES, 'UTF-8'); ?>: <?php echo htmlspecialchars($valor, ENT_QUOTES, 'UTF-8'); ?>
+                        <?php echo htmlspecialchars($valor . $extra, ENT_QUOTES, 'UTF-8'); ?>
                     </option>
                 <?php endforeach; ?>
             <?php endif; ?>
