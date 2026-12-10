@@ -176,7 +176,7 @@
                     </select>
 
                 <?php elseif ($col === 'numorden'): ?>
-                    <input type="number" id="numorden"name="campos[<?php echo $col; ?>]" min="1" max="99" placeholder="1 - 99" autocomplete="off" required>
+                    <input type="number" id="numorden" name="campos[<?php echo $col; ?>]" min="1" max="99" placeholder="1 - 99" autocomplete="off" required>
                     <div id="reglas-numorden" class="caja-reglas">
                         <p id="r-ord-rango">❌ Número entero entre 1 y 99 (sin repetir en el mismo curso)</p>
                     </div>
@@ -224,7 +224,7 @@
                     </div>
 
                 <?php elseif ($col === 'id_curso'): ?>
-                    <?php if (in_array($tablaSeleccionada, ['leccion', 'inscripcion']) && !empty($opcionesCursos)): ?>
+                    <?php if (in_array($tablaSeleccionada, ['leccion', 'inscripcion'])): ?>
                         <?php if(!empty($opcionesCursos)): ?>
                             <select name="campos[<?php echo $col; ?>]" id="select_id_curso" required>
                                 <option value="">-- Selecciona un curso --</option>
@@ -237,7 +237,7 @@
                         <?php else: 
                             $sinOpciones = true; ?>
                             <p>No se pueden ingresar registros en <?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?>
-                            no hya cursos disponibles en la tabla <strong>curso</strong>. Registra primero uno en la tabla <strong>curso</strong>
+                            no hay cursos disponibles en la tabla <strong>curso</strong>. Registra primero uno en la tabla <strong>curso</strong>
                             </p>
                         <?php endif; ?>
 
