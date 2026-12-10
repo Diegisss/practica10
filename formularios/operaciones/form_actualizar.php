@@ -82,46 +82,50 @@
                         <?php else: ?>
                             <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="I[0-9]{8}" maxlength="9" title="Debe iniciar con mayúscula I seguido de 8 números" required>
                         <?php endif; ?>
+                    
+                    <?php /*usuario */ ?>
 
                     <?php elseif ($columna === 'nombre_pila'): ?>
                         <input type="text" id="nombre_pila" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[A-Za-z .]+" maxlength="20" autocomplete="off" required>
                         <div id="reglas-nombre_pila" class="caja-reglas">
-                            <p id="r-nom-char">❌ Solo letras (sin acentos ni ñ), espacios y puntos</p>
-                            <p id="r-nom-len">❌ Entre 1 y 20 caracteres</p>
+                            <p id="r-nom-char"> Solo letras (sin acentos ni ñ), espacios y puntos</p>
+                            <p id="r-nom-len"> Entre 1 y 20 caracteres</p>
                         </div>
 
                     <?php elseif ($columna === 'apellido_pat'): ?>
                         <input type="text" id="apellido_pat" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[A-Za-z .]+" maxlength="15" autocomplete="off" required>
                         <div id="reglas-apellido_pat" class="caja-reglas">
-                            <p id="r-pat-char">❌ Solo letras (sin acentos ni ñ), espacios y puntos</p>
-                            <p id="r-pat-len">❌ Entre 1 y 15 caracteres</p>
+                            <p id="r-pat-char"> Solo letras (sin acentos ni ñ), espacios y puntos</p>
+                            <p id="r-pat-len"> Entre 1 y 15 caracteres</p>
                         </div>
 
                     <?php elseif ($columna === 'apellido_mat'): ?>
                         <input type="text" id="apellido_mat" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[A-Za-z .]+" maxlength="15" autocomplete="off" required>
                         <div id="reglas-apellido_mat" class="caja-reglas">
-                            <p id="r-mat-char">❌ Solo letras (sin acentos ni ñ), espacios y puntos</p>
-                            <p id="r-mat-len">❌ Entre 1 y 15 caracteres</p>
+                            <p id="r-mat-char"> Solo letras (sin acentos ni ñ), espacios y puntos</p>
+                            <p id="r-mat-len"> Entre 1 y 15 caracteres</p>
                         </div>
 
                     <?php elseif ($columna === 'correo_elec'): ?>
                         <input type="text" id="correo_elec" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[A-Z][a-z0-9]*@[a-z0-9.-]+\.[a-z]+" maxlength="25" autocomplete="off" required>
                         <div id="reglas-correo_elec" class="caja-reglas">
-                            <p id="r-cor-ini">❌ Inicia con una letra mayúscula</p>
-                            <p id="r-cor-fmt">❌ Formato válido con @ y dominio (ej. @gmail.com)</p>
-                            <p id="r-cor-len">❌ Máximo 25 caracteres</p>
+                            <p id="r-cor-ini"> Inicia con una letra mayúscula</p>
+                            <p id="r-cor-fmt"> Formato válido con @ y dominio (ej. @gmail.com)</p>
+                            <p id="r-cor-len"> Máximo 25 caracteres</p>
                         </div>
 
                     <?php elseif ($columna === 'contrasena'): ?>
                         <input type="password" id="contrasena" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[A-Z][a-z0-9]{5}" minlength="6" maxlength="6" autocomplete="off" required>
                         <button type="button" id="ver" class="btn-ver" onclick="cambiar()">ver</button>
                         <div id="reglas-contrasena" class="caja-reglas">
-                            <p id="r-pas-len">❌ Exactamente 6 caracteres</p>
-                            <p id="r-pas-ini">❌ Inicia con una letra mayúscula</p>
-                            <p id="r-pas-min">❌ Contiene al menos una letra minúscula más</p>
-                            <p id="r-pas-num">❌ Contiene al menos un número (0-9)</p>
-                            <p id="r-pas-alfa">❌ Solo minúsculas y números después de la primera letra</p>
+                            <p id="r-pas-len"> Exactamente 6 caracteres</p>
+                            <p id="r-pas-ini"> Inicia con una letra mayúscula</p>
+                            <p id="r-pas-min"> Contiene al menos una letra minúscula más</p>
+                            <p id="r-pas-num"> Contiene al menos un número (0-9)</p>
+                            <p id="r-pas-alfa"> Solo minúsculas y números después de la primera letra</p>
                         </div>
+
+                    <?php /*estudiante */ ?>
 
                     <?php elseif ($columna === 'carrera'): ?>
                         <select name="campos[<?php echo $columna; ?>]" required>
@@ -135,43 +139,26 @@
                     <?php elseif ($columna === 'semestre'): ?>
                         <input type="number" id="semestre" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="0" max="12" autocomplete="off" required>
                         <div id="reglas-semestre" class="caja-reglas">
-                            <p id="r-sem-rango">❌ Ingrese el semestre que está cursando (número entero del 0 al 12)</p>
+                            <p id="r-sem-rango"> Ingrese el semestre que está cursando (número entero del 0 al 12)</p>
                         </div>
+                    
+                    <?php /*instructor */ ?>
 
                     <?php elseif ($columna === 'especialidad'): ?>
                         <input type="text" id="especialidad" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[A-Z][a-z ]*" maxlength="40" autocomplete="off" required>
                         <div id="reglas-especialidad" class="caja-reglas">
-                            <p id="r-esp-ini">❌ Inicia con una letra mayúscula</p>
-                            <p id="r-esp-char">❌ Solo letras minúsculas y espacios después (sin acentos ni ñ)</p>
-                            <p id="r-esp-len">❌ Entre 1 y 40 caracteres</p>
+                            <p id="r-esp-ini"> Inicia con una letra mayúscula</p>
+                            <p id="r-esp-char"> Solo letras minúsculas y espacios después (sin acentos ni ñ)</p>
+                            <p id="r-esp-len"> Entre 1 y 40 caracteres</p>
                         </div>
 
                     <?php elseif ($columna === 'sueldo'): ?>
                         <input type="number" id="sueldo" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="9000" max="35000" autocomplete="off">
                         <div id="reglas-sueldo" class="caja-reglas">
-                            <p id="r-sue-rango">❌ (opcional) por defecto 12000, número entero entre 9000 y 35000</p>
+                            <p id="r-sue-rango"> (opcional) por defecto 12000, número entero entre 9000 y 35000</p>
                         </div>
 
-                    <?php elseif ($columna === 'costo'): ?>
-                        <input type="number" id="costo" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="1500" max="4200" autocomplete="off" required>
-                        <div id="reglas-costo" class="caja-reglas">
-                            <p id="r-cos-rango">❌ Número entero entre 1500 y 4200</p>
-                        </div>
-
-                    <?php elseif ($columna === 'duracion'): ?>
-                        <select name="campos[<?php echo $columna; ?>]" required>
-                            <?php foreach ([30, 40, 60, 75, 90, 120] as $horas): ?>
-                                <option value="<?php echo $horas; ?>" <?php echo ((int)$valorActual === $horas) ? 'selected' : ''; ?>>
-                                    <?php echo $horas; ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-
-                    <?php elseif ($columna === 'numorden'): ?>
-                        <input type="number" id="numorden" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="1" max="99" autocomplete="off" required>
-                        <div id="reglas-numorden" class="caja-reglas">
-                            <p id="r-ord-rango">❌ Número entero entre 1 y 99 (sin repetir en el mismo curso)</p>
-                        </div>
+                    <?php /*inscripcion */ ?>
 
                     <?php elseif ($columna === 'fecha'): ?>
                         <?php
@@ -186,14 +173,16 @@
                     <?php elseif ($columna === 'estado_actual'): ?>
                         <input type="number" id="estado_actual" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="0" max="100" autocomplete="off" required>
                         <div id="reglas-estado_actual" class="caja-reglas">
-                            <p id="r-est-rango">❌ Número entero entre 0 y 100 (avance del estudiante)</p>
+                            <p id="r-est-rango"> Número entero entre 0 y 100 (avance del estudiante)</p>
                         </div>
 
                     <?php elseif ($columna === 'nota_calificacion'): ?>
                         <input type="number" id="nota_calificacion" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="0" max="100" autocomplete="off" required>
                         <div id="reglas-nota_calificacion" class="caja-reglas">
-                            <p id="r-not-rango">❌ Número entero entre 0 y 100 (70-100 aprobatoria, 0-69 reprobatoria)</p>
+                            <p id="r-not-rango"> Número entero entre 0 y 100 (70-100 aprobatoria, 0-69 reprobatoria)</p>
                         </div>
+
+                    <?php /*categoria */ ?>
 
                     <?php elseif ($columna === 'id_cat'): ?>
                         <?php if (!empty($opcionesCategorias)): ?>
@@ -212,16 +201,18 @@
                     <?php elseif ($columna === 'nombrecat'): ?>
                         <input type="text" id="nombrecat" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[A-Za-z ]+" maxlength="50" autocomplete="off" required>
                         <div id="reglas-nombrecat" class="caja-reglas">
-                            <p id="r-ncat-char">❌ Solo letras (sin acentos ni ñ) y espacios</p>
-                            <p id="r-ncat-len">❌ Entre 1 y 50 caracteres</p>
+                            <p id="r-ncat-char"> Solo letras (sin acentos ni ñ) y espacios</p>
+                            <p id="r-ncat-len"> Entre 1 y 50 caracteres</p>
                         </div>
 
                     <?php elseif ($columna === 'descripcion'): ?>
                         <input type="text" id="descripcion" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[A-Za-z0-9 ]+" maxlength="100" autocomplete="off" required>
                         <div id="reglas-descripcion" class="caja-reglas">
-                            <p id="r-desc-char">❌ Solo letras (sin acentos ni ñ), números y espacios</p>
-                            <p id="r-desc-len">❌ Entre 1 y 100 caracteres</p>
+                            <p id="r-desc-char"> Solo letras (sin acentos ni ñ), números y espacios</p>
+                            <p id="r-desc-len"> Entre 1 y 100 caracteres</p>
                         </div>
+
+                    <?php /*curso */ ?>
 
                     <?php elseif ($columna === 'id_curso'): ?>
                         <?php if (!empty($opcionesCursos)): ?>
@@ -240,26 +231,49 @@
                     <?php elseif ($columna === 'titulocur'): ?>
                         <input type="text" id="titulocur" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[A-Za-z ]+" maxlength="60" autocomplete="off" required>
                         <div id="reglas-titulocur" class="caja-reglas">
-                            <p id="r-tcur-char">❌ Solo letras (sin acentos ni ñ) y espacios</p>
-                            <p id="r-tcur-len">❌ Entre 1 y 60 caracteres</p>
+                            <p id="r-tcur-char"> Solo letras (sin acentos ni ñ) y espacios</p>
+                            <p id="r-tcur-len"> Entre 1 y 60 caracteres</p>
                         </div>
+                    
+                    <?php elseif ($columna === 'costo'): ?>
+                        <input type="number" id="costo" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="1500" max="4200" autocomplete="off" required>
+                        <div id="reglas-costo" class="caja-reglas">
+                            <p id="r-cos-rango"> Número entero entre 1500 y 4200</p>
+                        </div>
+
+                    <?php elseif ($columna === 'duracion'): ?>
+                        <select name="campos[<?php echo $columna; ?>]" required>
+                            <?php foreach ([30, 40, 60, 75, 90, 120] as $horas): ?>
+                                <option value="<?php echo $horas; ?>" <?php echo ((int)$valorActual === $horas) ? 'selected' : ''; ?>>
+                                    <?php echo $horas; ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+
+                    <?php /*leccion */ ?>
 
                     <?php elseif ($columna === 'titulolecci'): ?>
                         <input type="text" id="titulolecci" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[A-Za-z0-9 ]+" maxlength="60" autocomplete="off" required>
                         <div id="reglas-titulolecci" class="caja-reglas">
-                            <p id="r-tlec-char">❌ Solo letras (sin acentos ni ñ), números y espacios</p>
-                            <p id="r-tlec-len">❌ Entre 1 y 60 caracteres</p>
+                            <p id="r-tlec-char"> Solo letras (sin acentos ni ñ), números y espacios</p>
+                            <p id="r-tlec-len"> Entre 1 y 60 caracteres</p>
                         </div>
 
                     <?php elseif ($columna === 'contenido'): ?>
                         <input type="text" id="contenido" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="[A-Za-z0-9 ]+" maxlength="80" autocomplete="off" required>
                         <div id="reglas-contenido" class="caja-reglas">
-                            <p id="r-cont-char">❌ Solo letras (sin acentos ni ñ), números y espacios</p>
-                            <p id="r-cont-len">❌ Entre 1 y 80 caracteres</p>
+                            <p id="r-cont-char"> Solo letras (sin acentos ni ñ), números y espacios</p>
+                            <p id="r-cont-len"> Entre 1 y 80 caracteres</p>
                         </div>
 
                     <?php elseif ($columna === 'id_leccion'): ?>
                         <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" pattern="LEC[1-9][0-9]?" maxlength="5" title="Debe iniciar con LEC en mayúsculas seguido de un número del 1 al 99" required>
+
+                    <?php elseif ($columna === 'numorden'): ?>
+                        <input type="number" id="numorden" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" min="1" max="99" autocomplete="off" required>
+                        <div id="reglas-numorden" class="caja-reglas">
+                            <p id="r-ord-rango"> Número entero entre 1 y 99 (sin repetir en el mismo curso)</p>
+                        </div>
 
                     <?php else: ?>
                         <input type="text" name="campos[<?php echo $columna; ?>]" value="<?php echo $valSeguro; ?>" required>
