@@ -178,7 +178,8 @@
                 <?php elseif ($col === 'numorden'): ?>
                     <input type="number" id="numorden" name="campos[<?php echo $col; ?>]" min="1" max="99" placeholder="1 - 99" autocomplete="off" required>
                     <div id="reglas-numorden" class="caja-reglas">
-                        <p id="r-ord-rango">❌ Número entero entre 1 y 99 (sin repetir en el mismo curso)</p>
+                        <p id="r-ord-rango">❌ Número entero entre 1 y 99</p>
+                        <p id="r-ord-unico">❌ No esta repetido en el curso seleccionado </p>
                     </div>
                     
                     <?php if ($tablaSeleccionada === 'leccion'): ?>
