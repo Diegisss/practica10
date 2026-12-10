@@ -1,6 +1,71 @@
 .icono-regla {
-    width: 16px;
-    height: 16px;
+    width: 5px;
+    height: 5px;
     vertical-align: middle;
     margin-right: 5px;
+}
+
+/* Contenedor de la caja de restricciones */
+.caja-reglas {
+    display: none;
+    margin-top: 8px;
+    padding: 12px 14px;
+    max-width: 420px;
+    background-color: #f8f9fa;
+    border: 1px solid #d0d7de;
+    border-left: 4px solid #0d6efd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    font-size: 0.88rem;
+    animation: aparecerReglas 0.2s ease-out;
+}
+
+/* Cada regla individual (estado por defecto: no cumplido) */
+.caja-reglas p {
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #b42318;
+    line-height: 1.3;
+    transition: color 0.2s ease;
+}
+
+/* Cuando la regla se cumple */
+.caja-reglas p.cumplido {
+    color: #157347;
+    font-weight: 500;
+}
+
+/* Íconos de bien.png y mal.png */
+.icono-regla {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* Separador y desglose de matrícula (usuario) */
+.caja-reglas hr {
+    border: none;
+    border-top: 1px solid #d0d7de;
+    margin: 10px 0 8px;
+}
+
+.caja-reglas .preview-id {
+    color: #0d6efd;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 2px;
+}
+
+@keyframes aparecerReglas {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
