@@ -86,19 +86,20 @@ if (!empty($tablaSeleccionada)) {
     }
 }
 
-// Opciones para listas desplegables de llaves foráneas
+/*Opciones para listas desplegables de llaves foráneas*/
 $opcionesUsuarios = [];
 $opcionesCategorias = [];
 $opcionesInstructores = [];
 $opcionesCursos = [];
 $opcionesEstudiantes = [];
-$leccionesUsadas = [];
+$idsUsados = [];
 $ordenesPorCurso = [];
 $totalUsuarios = 0;
 
 if ($tablaSeleccionada === 'usuario') {
     try {
         $totalUsuarios = (int) $con->query("SELECT COUNT(*) FROM usuario")->fetchColumn();
+        $idsUsados = $con->query("SELECT id_usuario FROM usuario ORDER BY id_usuario")->fetchAll(PDO::FETCH_COLUMN);
     } catch (PDOException $e) {}
 
 } elseif ($tablaSeleccionada === 'estudiante') {
@@ -116,6 +117,11 @@ if ($tablaSeleccionada === 'usuario') {
         $opcionesUsuarios = $con->query("SELECT id_usuario, nombre_pila, apellido_pat FROM usuario WHERE id_usuario LIKE 'A%' AND id_usuario NOT IN (SELECT id_usuario FROM administrador) ORDER BY id_usuario")->fetchAll(PDO::FETCH_ASSOC);
     } catch (PDOException $e) {}
 
+} elseif ($tablaSeleccionada === 'categoria') {
+    try {
+        $idsUsados = $con->query("SELECT id_cat FROM categoria ORDER BY id_cat")->fetchAll(PDO::FETCH_COLUMN);
+    } catch (PDOException $e) {}
+
 } elseif ($tablaSeleccionada === 'curso') {
     try {
         $opcionesCategorias = $con->query("SELECT id_cat, nombrecat FROM categoria ORDER BY id_cat")->fetchAll(PDO::FETCH_ASSOC);
@@ -125,12 +131,17 @@ if ($tablaSeleccionada === 'usuario') {
         $opcionesInstructores = $con->query("SELECT id_usuario, especialidad FROM instructor ORDER BY id_usuario")->fetchAll(PDO::FETCH_ASSOC);
     } catch (PDOException $e) {}
 
+    try {
+        $idsUsados = $con->query("SELECT id_curso FROM curso ORDER BY LENGTH(id_curso), id_curso")->fetchAll(PDO::FETCH_COLUMN);
+    } catch (PDOException $e) {}
+
 } elseif ($tablaSeleccionada === 'leccion') {
     try {
         $opcionesCursos = $con->query("SELECT id_curso, titulocur FROM curso ORDER BY id_curso")->fetchAll(PDO::FETCH_ASSOC);
-    }catch(PDOException $e){}
-    try{
-        $leccionesUsadas = $con->query("SELECT id_leccion FROM leccion ORDER BY LENGTH(id_leccion), id_leccion")->fetchAll(PDO::FETCH_COLUMN);
+    } catch (PDOException $e) {}
+
+    try {
+        $idsUsados = $con->query("SELECT id_leccion FROM leccion ORDER BY LENGTH(id_leccion), id_leccion")->fetchAll(PDO::FETCH_COLUMN);
 
         $resOrden = $con->query("SELECT id_curso, numorden FROM leccion ORDER BY id_curso, numorden")->fetchAll(PDO::FETCH_ASSOC);
         foreach ($resOrden as $filaOrd) {
