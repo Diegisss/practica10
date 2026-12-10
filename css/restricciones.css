@@ -1,11 +1,4 @@
-.icono-regla {
-    width: 5px;
-    height: 5px;
-    vertical-align: middle;
-    margin-right: 5px;
-}
-
-/* Contenedor de la caja de restricciones */
+/*para mis restricciones, el contorno de dichas*/
 .caja-reglas {
     display: none;
     margin-top: 8px;
@@ -20,7 +13,7 @@
     animation: aparecerReglas 0.2s ease-out;
 }
 
-/* Cada regla individual (estado por defecto: no cumplido) */
+/* Cada regla individual, esto por si no se cumplen, permanece en rojo */
 .caja-reglas p {
     margin: 6px 0;
     display: flex;
@@ -37,7 +30,6 @@
     font-weight: 500;
 }
 
-/* Íconos de bien.png y mal.png */
 .icono-regla {
     width: 16px;
     height: 16px;
