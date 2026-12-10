@@ -238,4 +238,56 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ]);
 
+    /*comienzo las restricciones de mi tabla leccion*/
+    activarReglas('id_leccion', 'reglas-id_leccion', [
+        {
+            id: 'r-lec-ini',
+            texto: 'Inicia con LEC en mayúsculas',
+            validar: v => /^LEC/.test(v)
+        },
+        {
+            id: 'r-lec-num',
+            texto: 'Seguido de un número del 1 al 99 sin cero a la izquierda (ej. LEC1, LEC23)',
+            validar: v => /^LEC[1-9][0-9]?$/.test(v)
+        }
+    ]);
+
+    activarReglas('titulolecci', 'reglas-titulolecci', [
+        {
+            id: 'r-tlec-char',
+            texto: 'Solo letras (sin acentos ni ñ), números y espacios',
+            validar: v => /^[A-Za-z0-9 ]+$/.test(v)
+        },
+        {
+            id: 'r-tlec-len',
+            texto: 'Entre 1 y 60 caracteres',
+            validar: v => v.length >= 1 && v.length <= 60
+        }
+    ]);
+
+    activarReglas('contenido', 'reglas-contenido', [
+        {
+            id: 'r-cont-char',
+            texto: 'Solo letras (sin acentos ni ñ), números y espacios',
+            validar: v => /^[A-Za-z0-9 ]+$/.test(v)
+        },
+        {
+            id: 'r-cont-len',
+            texto: 'Entre 1 y 80 caracteres',
+            validar: v => v.length >= 1 && v.length <= 80
+        }
+    ]);
+
+    activarReglas('numorden', 'reglas-numorden', [
+        {
+            id: 'r-ord-rango',
+            texto: 'Número entero entre 1 y 99 (sin repetir en el mismo curso)',
+            validar: v => {
+                const val = v.trim();
+                const num = Number(val);
+                return val !== '' && Number.isInteger(num) && num >= 1 && num <= 99;
+            }
+        }
+    ]);
+
 });
