@@ -364,4 +364,29 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     ]);
+
+    /*comienza las restricciones de mi tabla inscripcion */
+    activarReglas('estado_actual', 'reglas-estado_actual', [
+        {
+            id: 'r-est-rango',
+            texto: 'Numero entero entre 0 y 100 (avance del estudiante)',
+            validar: v => {
+                let val = v.trim();
+                let num = Number(val);
+                return val !== '' && Number.isInteger(num) && num >= 0 && num <= 100;
+            }
+        }
+    ]);
+
+    activarReglas('nota_calificacion', 'reglas-nota_calificacion', [
+        {
+            id: 'r-not-rango',
+            texto: 'Número entero entre 0 y 100 (70-100 aprobatoria, 0-69 reprobatoria)',
+            validar: v => {
+                let val = v.trim();
+                let num = Number(val);
+                return val !== '' && Number.isInteger(num) && num >= 0 && num <= 100;
+            }
+        }
+    ]);
 });
