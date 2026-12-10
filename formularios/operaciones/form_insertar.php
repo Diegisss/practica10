@@ -147,8 +147,19 @@
                         <p id="r-sem-rango">❌ Ingrese el semestre que está cursando (número entero del 0 al 12)</p>
                     </div>
 
+                <?php elseif ($col === 'especialidad'): ?>
+                    <input type="text" id="especialidad" name="campos[<?php echo $col; ?>]" pattern="[A-Z][a-z ]*" maxlength="40" placeholder="Ej. Base de datos" autocomplete="off" required>
+                    <div id="reglas-especialidad" class="caja-reglas">
+                        <p id="r-esp-ini">❌ Inicia con una letra mayúscula</p>
+                        <p id="r-esp-char">❌ Solo letras minúsculas y espacios después (sin acentos ni ñ)</p>
+                        <p id="r-esp-len">❌ Entre 1 y 40 caracteres</p>
+                    </div>
+
                 <?php elseif ($col === 'sueldo'): ?>
-                    <input type="number" name="campos[<?php echo $col; ?>]" min="9000" max="35000" placeholder="9000 - 35000 (opcional)">
+                    <input type="number" id="sueldo" name="campos[<?php echo $col; ?>]" min="9000" max="35000" placeholder="9000 - 35000">
+                    <div id="reglas-sueldo" class="caja-reglas">
+                        <p id="r-sue-rango">❌ (opcional) por defecto 12000, número entero entre 9000 y 35000</p>
+                    </div>
 
                 <?php elseif ($col === 'costo'): ?>
                     <input type="number" name="campos[<?php echo $col; ?>]" min="1500" max="4200" placeholder="1500 - 4200" required>
