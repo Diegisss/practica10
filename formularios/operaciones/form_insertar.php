@@ -21,6 +21,7 @@
 <br>
 
 <?php if (!empty($columnas)): ?>
+    <?php $sinOpciones = false; ?>
     <form action="index.php" method="post">
         <input type="hidden" name="tabla" value="<?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?>">
         <input type="hidden" name="op" value="INSERT">
@@ -31,15 +32,22 @@
                 <label><?php echo htmlspecialchars($col, ENT_QUOTES, 'UTF-8'); ?>:</label><br>
 
                 <?php if ($col === 'id_usuario'): ?>
-                    <?php if (in_array($tablaSeleccionada, ['estudiante', 'instructor', 'administrador']) && !empty($opcionesUsuarios)): ?>
-                        <select name="campos[<?php echo $col; ?>]" required>
-                            <option value="">-- Selecciona un usuario --</option>
-                            <?php foreach ($opcionesUsuarios as $u): ?>
-                                <option value="<?php echo htmlspecialchars($u['id_usuario'], ENT_QUOTES, 'UTF-8'); ?>">
-                                    <?php echo htmlspecialchars($u['id_usuario'] . ' - ' . $u['nombre_pila'] . ' ' . $u['apellido_pat'], ENT_QUOTES, 'UTF-8'); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
+                    <?php if (in_array($tablaSeleccionada, ['estudiante', 'instructor', 'administrador'])): ?>
+                        <?php if(!empty($opcionesUsuarios)): ?>
+                            <select name="campos[<?php echo $col; ?>]" required>
+                                <option value="">-- Selecciona un usuario --</option>
+                                <?php foreach ($opcionesUsuarios as $u): ?>
+                                    <option value="<?php echo htmlspecialchars($u['id_usuario'], ENT_QUOTES, 'UTF-8'); ?>">
+                                        <?php echo htmlspecialchars($u['id_usuario'] . ' - ' . $u['nombre_pila'] . ' ' . $u['apellido_pat'], ENT_QUOTES, 'UTF-8'); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        <?php else: 
+                            $sinOpciones = true; ?>
+                            <p>No se pueden ingresar mas registros en <?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8');?>:
+                            no hay usuarios disponibles de este tipo en la tabla <strong>usuario</strong>. Registra primero uno en la tabla padre <strong>(usuario)</strong>.
+                            </p>
+                        <?php endif; ?>
                     <?php else: ?>
                         <input type="text" id="id_usuario" name="campos[<?php echo $col; ?>]" pattern="[EIA][0-9]{2}09[0-9]{4}" maxlength="9" placeholder="Ej. E24090897" autocomplete="off" required>
                         <div id="reglas-id_usuario" class="caja-reglas">
@@ -134,7 +142,10 @@
                     </select>
 
                 <?php elseif ($col === 'semestre'): ?>
-                    <input type="number" name="campos[<?php echo $col; ?>]" min="0" max="12" placeholder="0 - 12" required>
+                    <input type="number" id="semestre" name="campos[<?php echo $col; ?>]" min="0" max="12" placeholder="0 - 12" required>
+                    <div id="reglas-semestre" class="caja-reglas">
+                        <p id="r-sem-rango">❌ Ingrese el semestre que está cursando (número entero del 0 al 12)</p>
+                    </div>
 
                 <?php elseif ($col === 'sueldo'): ?>
                     <input type="number" name="campos[<?php echo $col; ?>]" min="9000" max="35000" placeholder="9000 - 35000 (opcional)">
@@ -210,7 +221,7 @@
             <br>
         <?php endforeach; ?>
 
-        <button type="submit" name="insertar">Guardar registro</button>
+        <button type="submit" name="insertar" <?php echo $sinOpciones ? 'disabled' : ''; ?>>Guardar registro</button>
     </form>
 <?php else: ?>
     <p>No se pudo cargar la estructura de esta tabla.</p>
