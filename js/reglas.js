@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let caja = document.getElementById(idCaja);
         if (!input || !caja) return;
 
-        input.addEventListener('focus', () => caja.style.display = 'block');
+        input.addEventListener('focus', () => {caja.style.display = 'block'; input.dispatchEvent(new Event('input'));});
         input.addEventListener('blur', () => caja.style.display = 'none');
 
         input.addEventListener('input', () => {
