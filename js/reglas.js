@@ -1,0 +1,156 @@
+document.addEventListener('DOMContentLoaded', () => {
+
+    function activarReglas(idInput, idCaja, reglas, callbackExtra) {
+        const input = document.getElementById(idInput);
+        const caja = document.getElementById(idCaja);
+        if (!input || !caja) return;
+
+        input.addEventListener('focus', () => caja.style.display = 'block');
+        input.addEventListener('blur', () => caja.style.display = 'none');
+
+        input.addEventListener('input', () => {
+            const valor = input.value;
+            reglas.forEach(regla => {
+                const p = document.getElementById(regla.id);
+                if (!p) return;
+
+                if (regla.validar(valor)) {
+                    p.classList.add('cumplido');
+                    p.textContent = '✅ ' + regla.texto;
+                } else {
+                    p.classList.remove('cumplido');
+                    p.textContent = '❌ ' + regla.texto;
+                }
+            });
+
+            if (callbackExtra) callbackExtra(valor);
+        });
+    }
+    /*aqui comienzan las restricciones de mi tabla usuario */
+
+    activarReglas('id_usuario', 'reglas-id_usuario', [
+        {
+            id: 'r-rol',
+            texto: 'Inicia con E (Estudiante), I (Instructor) o A (Admin)',
+            validar: v => /^[EIA]/.test(v)
+        },
+        {
+            id: 'r-anio',
+            texto: '2 dígitos del año de ingreso (ej. 24, 23, 22, 25, 26)',
+            validar: v => /^[EIA][0-9]{2}/.test(v)
+        },
+        {
+            id: 'r-plantel',
+            texto: 'Número de plantel fijo: 09',
+            validar: v => /^[EIA][0-9]{2}09/.test(v)
+        },
+        {
+            id: 'r-registro',
+            texto: '4 dígitos de registro entre 0001 y 1700',
+            validar: v => {
+                if (!/^[EIA][0-9]{2}09[0-9]{4}$/.test(v)) return false;
+                const num = parseInt(v.slice(5, 9), 10);
+                return num >= 1 && num <= 1700;
+            }
+        }
+    ], (valor) => {
+        const preview = document.getElementById('preview-id_usuario');
+        if (!preview) return;
+
+        const roles = { E: 'Estudiante', I: 'Instructor', A: 'Administrador' };
+
+        const rol = roles[valor[0]] || '?';
+        const anio = valor.length >= 3 ? '20' + valor.slice(1, 3) : '??';
+        const plantel = valor.length >= 5 ? valor.slice(3, 5) : '??';
+        const registro = valor.length === 9 ? valor.slice(5, 9) : '????';
+
+        preview.textContent = `Desglose: ${rol} | Año: ${anio} | Plantel: ${plantel} | Registro: ${registro}`;
+    });
+
+    activarReglas('nombre_pila', 'reglas-nombre_pila', [
+        {
+            id: 'r-nom-char',
+            texto: 'Solo letras (sin acentos ni ñ), espacios y puntos',
+            validar: v => /^[A-Za-z .]+$/.test(v)
+        },
+        {
+            id: 'r-nom-len',
+            texto: 'Entre 1 y 20 caracteres',
+            validar: v => v.length >= 1 && v.length <= 20
+        }
+    ]);
+
+    activarReglas('apellido_pat', 'reglas-apellido_pat', [
+        {
+            id: 'r-pat-char',
+            texto: 'Solo letras (sin acentos ni ñ), espacios y puntos',
+            validar: v => /^[A-Za-z .]+$/.test(v)
+        },
+        {
+            id: 'r-pat-len',
+            texto: 'Entre 1 y 15 caracteres',
+            validar: v => v.length >= 1 && v.length <= 15
+        }
+    ]);
+
+    activarReglas('apellido_mat', 'reglas-apellido_mat', [
+        {
+            id: 'r-mat-char',
+            texto: 'Solo letras (sin acentos ni ñ), espacios y puntos',
+            validar: v => /^[A-Za-z .]+$/.test(v)
+        },
+        {
+            id: 'r-mat-len',
+            texto: 'Entre 1 y 15 caracteres',
+            validar: v => v.length >= 1 && v.length <= 15
+        }
+    ]);
+
+    activarReglas('correo_elec', 'reglas-correo_elec', [
+        {
+            id: 'r-cor-ini',
+            texto: 'Inicia con una letra mayuscula',
+            validar: v => /^[A-Z]/.test(v)
+        },
+        {
+            id: 'r-cor-fmt',
+            texto: 'Formato válido con @ y dominio (ej. @gmail.com)',
+            validar: v => /^[A-Z][a-z0-9]*@[a-z0-9.-]+\.[a-z]+$/.test(v)
+        },
+        {
+            id: 'r-cor-len',
+            texto: 'Máximo 25 caracteres',
+            validar: v => v.length > 0 && v.length <= 25
+        }
+    ]);
+
+    activarReglas('contrasena', 'reglas-contrasena', [
+        {
+            id: 'r-pas-len',
+            texto: 'Exactamente 6 caracteres',
+            validar: v => v.length === 6
+        },
+        {
+            id: 'r-pas-ini',
+            texto: 'Inicia con una letra mayuscula',
+            validar: v => /^[A-Z]/.test(v)
+        },
+        {
+            id: 'r-pas-min',
+            texto: 'Contiene al menos una letra minuscula más',
+            validar: v => /[a-z]/.test(v)
+        },
+        {
+            id: 'r-pas-num',
+            texto: 'Contiene al menos un número (0-9)',
+            validar: v => /[0-9]/.test(v)
+        },
+        {
+            id: 'r-pas-alfa',
+            texto: 'Solo minúsculas y números después de la primera letra',
+            validar: v => /^[A-Z][a-z0-9]*$/.test(v)
+        }
+    ]);
+
+
+});
