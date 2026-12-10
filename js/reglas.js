@@ -325,4 +325,43 @@ document.addEventListener('DOMContentLoaded', () => {
             inputNumOrden.dispatchEvent(new Event('input'));
         });
     }
+
+    /* comienzan las restricciones de mi tabla curso */
+    activarReglas('id_curso', 'reglas-id_curso', [
+        {
+            id: 'r-cur-ini',
+            texto: 'Inicia con C en mayúscula',
+            validar: v => /^C/.test(v)
+        },
+        {
+            id: 'r-cur-num',
+            texto: 'Seguido de 1 o 2 dígitos (ej. C1, C01, C99)',
+            validar: v => /^C[0-9]{1,2}$/.test(v)
+        }
+    ]);
+
+    activarReglas('titulocur', 'reglas-titulocur', [
+        {
+            id: 'r-tcur-char',
+            texto: 'Solo letras (sin acentos ni ñ) y espacios',
+            validar: v => /^[A-Za-z ]+$/.test(v)
+        },
+        {
+            id: 'r-tcur-len',
+            texto: 'Entre 1 y 60 caracteres',
+            validar: v => v.length >= 1 && v.length <= 60
+        }
+    ]);
+
+    activarReglas('costo', 'reglas-costo', [
+        {
+            id: 'r-cos-rango',
+            texto: 'Número entero entre 1500 y 4200',
+            validar: v => {
+                let val = v.trim();
+                let num = Number(val);
+                return val !== '' && Number.isInteger(num) && num >= 1500 && num <= 4200;
+            }
+        }
+    ]);
 });
