@@ -199,8 +199,26 @@
                             <?php endforeach; ?>
                         </select>
                     <?php else: ?>
-                        <input type="text" name="campos[<?php echo $col; ?>]" pattern="CAT[0-9]{2}" maxlength="5" placeholder="Ej. CAT01" title="Debe iniciar con CAT en mayúsculas seguido de 2 números" required>
+                        <input type="text" id="id_cat" name="campos[<?php echo $col; ?>]" pattern="CAT[0-9]{2}" maxlength="5" placeholder="Ej. CAT01" autocomplete="off" required>
+                        <div id="reglas-id_cat" class="caja-reglas">
+                            <p id="r-cat-ini">❌ Inicia con CAT en mayuscula</p>
+                            <p id="r-cat-num">❌ Seguido de exactamente 2 digitos (ej. CAT01)</p>
+                        </div>
                     <?php endif; ?>
+                
+                <?php elseif($col === 'nombrecat'): ?>
+                    <input type="text" id="nombrecat" name="campos[<?php echo $col; ?>]" pattern="[A-Za-z ]+" maxlength="50" placeholder="Ej. Programacion web" autocomplete="off" required>
+                    <div id="reglas-nombrecat" class="caja-reglas">
+                        <p id="r-ncat-char">❌ Solo letras (sin acentos ni ñ) y espacios</p>
+                        <p id="r-ncat-len">❌ Entre 1 y 50 caracteres</p>
+                    </div>
+
+                <?php elseif ($col === 'descripcion'): ?>
+                    <input type="text" id="descripcion" name="campos[<?php echo $col; ?>]" pattern="[A-Za-z0-9 ]+" maxlength="100" placeholder="Ej. Cursos de desarrollo web y bases de datos" autocomplete="off" required>
+                    <div id="reglas-descripcion" class="caja-reglas">
+                        <p id="r-desc-char">❌ Solo letras (sin acentos ni ñ), números y espacios</p>
+                        <p id="r-desc-len">❌ Entre 1 y 100 caracteres</p>
+                    </div>
 
                 <?php elseif ($col === 'id_curso'): ?>
                     <?php if (in_array($tablaSeleccionada, ['leccion', 'inscripcion']) && !empty($opcionesCursos)): ?>
