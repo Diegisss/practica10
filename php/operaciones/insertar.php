@@ -24,12 +24,12 @@ if (isset($_POST['insertar'])) {
                 $numRegistro = (int) substr($datos['id_usuario'], 5, 4);
 
                 if ($numRegistro < 1 || $numRegistro > 1700) {
-                    echo "<p><strong>Error al insertar:</strong> El número de registro (últimos 4 dígitos) debe estar entre 0001 y 1700.</p>";
+                    echo "<p class='alerta-error'><strong>Error al insertar:</strong> El número de registro (últimos 4 dígitos) debe estar entre 0001 y 1700.</p>";
                     $datos = [];
                 } else {
                     $totalUsr = (int) $con->query("SELECT COUNT(*) FROM usuario")->fetchColumn();
                     if ($totalUsr >= 1700) {
-                        echo "<p><strong>Límite alcanzado:</strong> Ya existen 1700 usuarios registrados.</p>";
+                        echo "<p class='alerta-aviso'><strong>Límite alcanzado:</strong> Ya existen 1700 usuarios registrados.</p>";
                         $datos = [];
                     }
                 }
@@ -38,7 +38,7 @@ if (isset($_POST['insertar'])) {
             /*para validar el correo */
             if ($tablaSeleccionada === 'usuario' && !empty($datos['correo_elec'])) {
                 if (!filter_var($datos['correo_elec'], FILTER_VALIDATE_EMAIL)) {
-                    echo "<p><strong>Error al insertar:</strong> El correo electrónico no tiene un formato válido (ej. Diego12@gmail.com).</p>";
+                    echo "<p class='alerta-error'><strong>Error al insertar:</strong> El correo electrónico no tiene un formato válido (ej. Diego12@gmail.com).</p>";
                     $datos = [];
                 }
             }
@@ -54,29 +54,31 @@ if (isset($_POST['insertar'])) {
                 $stm = $con->prepare($sql);
                 $stm->execute($valoresAInsertar);
 
-                echo "<p>Registro insertado correctamente.</p>";
+                echo "<p class='alerta-exito'>Registro insertado correctamente.</p>";
             }
         } catch (PDOException $e) {
             $msg = $e->getMessage();
 
             if ($e->getCode() === '23505') {
                 if (strpos($msg, 'unico_curso_numorden') !== false) {
-                    echo "<p><strong>Error al insertar:</strong> Ese curso ya tiene una lección con ese número de orden (<strong>numorden</strong>). Elige otro número.</p>";
+                    echo "<p class='alerta-error'><strong>Error al insertar:</strong> Ese curso ya tiene una lección con ese número de orden (<strong>numorden</strong>). Elige otro número.</p>";
                 } elseif (strpos($msg, 'correo_elec') !== false) {
-                    echo "<p><strong>Error al insertar:</strong> Ese correo electrónico ya está registrado.</p>";
+                    echo "<p class='alerta-error'><strong>Error al insertar:</strong> Ese correo electrónico ya está registrado.</p>";
                 } else {
-                    echo "<p><strong>Error al insertar:</strong> Ya existe un registro con esa llave primaria (ID duplicado).</p>";
+                    echo "<p class='alerta-error'><strong>Error al insertar:</strong> Ya existe un registro con esa llave primaria (ID duplicado).</p>";
                 }
             } elseif ($e->getCode() === '23503') {
-                echo "<p><strong>Error al insertar:</strong> El registro relacionado (llave foránea) no existe.</p>";
+                echo "<p class='alerta-error'><strong>Error al insertar:</strong> El registro relacionado (llave foránea) no existe.</p>";
             } elseif ($e->getCode() === '23514') {
-                echo "<p><strong>Error al insertar:</strong> Algún dato no cumple con el formato o rango permitido (restricción CHECK).</p>";
+                echo "<p class='alerta-error'><strong>Error al insertar:</strong> Algún dato no cumple con el formato o rango permitido (restricción CHECK).</p>";
             } elseif ($e->getCode() === '42501') {
-                echo "<p><strong>Error al insertar:</strong> No tienes permisos suficientes para insertar en esta tabla.</p>";
+                echo "<p class='alerta-error'><strong>Error al insertar:</strong> No tienes permisos suficientes para insertar en esta tabla.</p>";
             } else {
-                echo "<p>Error al insertar el registro.</p>";
+                echo "<p class='alerta-error'>Error al insertar el registro.</p>";
             }
         }
+    } else {
+        echo "<p class='alerta-aviso'>Completa los campos requeridos antes de insertar.</p>";
     }
 }
 
@@ -91,7 +93,7 @@ if (!empty($tablaSeleccionada)) {
             $columnas[] = $meta['name'];
         }
     } catch (PDOException $e) {
-        echo "<p>Error al obtener la estructura de la tabla.</p>";
+        echo "<p class='alerta-error'>Error al obtener la estructura de la tabla.</p>";
     }
 }
 
