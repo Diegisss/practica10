@@ -58,15 +58,15 @@
         </form>
     </header>
     <main class="principal">
-        <h4>Bienvenido al panel de control de la Plataforma</h4>
-        <p>Se muestran las tablas u objetos de informacion de acuerdo a los permisos asignados a la cuenta segun el esquema de seguridad</p>
         <?php if(!$tablaSeleccionada): ?>
+            <h4>Bienvenido al panel de control de la Plataforma</h4>
+            <p>Se muestran las tablas u objetos de informacion de acuerdo a los permisos asignados a la cuenta segun el esquema de seguridad</p>
             <section>
                 <h3>Tablas</h3>
                 <?php if(!empty($tablas)): ?>
-                    <form action="index.php" method="post">
+                    <form action="index.php" method="post" class="grid-objetos">
                         <?php foreach ($tablas as $filas): ?>
-                            <button type="submit" name="tabla" value="<?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>" class="cerrar">
+                            <button type="submit" name="tabla" value="<?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>" class="btn-tabla">
                                 <?php echo htmlspecialchars($filas['table_name'], ENT_QUOTES, 'UTF-8');?>
                             </button>
                         <?php endforeach; ?>
@@ -77,17 +77,12 @@
             </section>
             <?php if($usuarioActual === 'a24090897'): ?>
                 <section>
-                    <h3>Consultar Bitácora</h3>
-                    <form action="index.php" method="post">
-                        <button type="submit" name="tabla" value="bitacora" class="cerrar">
+                    <h3>Auditoria y Esquema de Seguridad</h3>
+                    <form action="index.php" method="post" class="grid-objetos">
+                        <button type="submit" name="tabla" value="bitacora" class="btn-tabla">
                             Bitácora
                         </button>
-                    </form>
-                </section>
-                <section>
-                    <h3>Administrar permisos</h3>
-                    <form action ="index.php" method="post">
-                        <button type="submit" name="tabla" value="permisos" class="cerrar">
+                        <button type="submit" name="tabla" value="permisos" class="btn-tabla">
                             Matriz de autorizacion
                         </button>
                     </form>
@@ -95,11 +90,6 @@
             <?php endif; ?>
 
         <?php else: ?>
-            <form action="index.php" method="post">
-                <button type="submit" class="cerrar">volver</button>
-            </form>
-            <h3>Tabla u objeto de informacion seleccionado: </h3>
-
             <?php 
                 $listaPermisos = [];
                 if ($tablaSeleccionada === 'bitacora' && $usuarioActual === 'a24090897') {
@@ -117,13 +107,27 @@
                 }
                 $opcion = $_POST['op'] ?? null;
             ?>
+
+            <div class="cabecera-tabla">
+                <form action="index.php" method="post">
+                    <button type="submit" class="btn-volver">&larr; Volver al inicio</button>
+                </form>
+
+                <div class="estado-objeto">
+                    <span>Tabla u Objeto: <strong class="etiqueta-mono"><?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?></strong></span>
+                    <?php if($opcion): ?>
+                        <span>Operación: <strong class="etiqueta-mono"><?php echo htmlspecialchars($opcion, ENT_QUOTES, 'UTF-8'); ?></strong></span>
+                    <?php endif; ?>
+                </div>
+            </div>
+
             <p>Operaciones disponibles: </p>
-            <form action="index.php" method="post">
+            <form action="index.php" method="post" class="barra-operaciones">
                 <input type="hidden" name="tabla" value="<?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?>">
 
                 <?php if(!empty($listaPermisos)): ?>
                     <?php foreach ($listaPermisos as $permiso): ?>
-                        <button type="submit" class="cerrar" name="op" value="<?php echo htmlspecialchars($permiso, ENT_QUOTES, 'UTF-8'); ?>">
+                        <button type="submit" class="btn-op <?php echo ($opcion === $permiso) ? 'activo' : ''; ?>" name="op" value="<?php echo htmlspecialchars($permiso, ENT_QUOTES, 'UTF-8'); ?>">
                             <?php echo htmlspecialchars($permiso, ENT_QUOTES, 'UTF-8'); ?>
                         </button>
                     <?php endforeach; ?>
@@ -136,44 +140,43 @@
                 <?php if(!in_array($opcion, $listaPermisos)): ?>
                     <p>No tienes permiso para ejecutar esta operación sobre este objeto.</p>
                 <?php else: ?>
-                    <p> Tabla: <?php echo htmlspecialchars($tablaSeleccionada, ENT_QUOTES, 'UTF-8'); ?></p>
-                    <p> operacion seleccionada: <?php echo htmlspecialchars($opcion, ENT_QUOTES, 'UTF-8'); ?> </p>
-
-                    <?php
-                        switch($opcion){
-                            case 'SELECT':
-                                include('php/operaciones/consultar.php');
-                                include('formularios/operaciones/form_consultar.php');
-                                break;
-                            case 'UPDATE':
-                                include('php/operaciones/actualizar.php');
-                                include('formularios/operaciones/form_actualizar.php');
-                                break;
-                            case 'INSERT':
-                                include('php/operaciones/insertar.php');
-                                include('formularios/operaciones/form_insertar.php');
-                                break;
-                            case 'DELETE':
-                                include('php/operaciones/borrar.php');
-                                include('formularios/operaciones/form_borrar.php');
-                                break;
-                            case 'CONSULTAR':
-                                include('php/inspeccionar/bitacora.php');
-                                include('formularios/inspeccionar/form_bitacora.php');
-                                break;
-                            case 'RECUPERAR':
-                                include('php/inspeccionar/recuperar.php');
-                                include('formularios/inspeccionar/form_recuperar.php');
-                                break;
-                            case 'PERMISOS':
-                                include('php/inspeccionar/permisos.php');
-                                include('formularios/inspeccionar/form_permisos.php');
-                                break;
-                            default:
-                                echo '<p>Operacion no disponible</p>';
-                                break;
-                        }
-                    ?>
+                    <div class="tabla-scroll">
+                        <?php
+                            switch($opcion){
+                                case 'SELECT':
+                                    include('php/operaciones/consultar.php');
+                                    include('formularios/operaciones/form_consultar.php');
+                                    break;
+                                case 'UPDATE':
+                                    include('php/operaciones/actualizar.php');
+                                    include('formularios/operaciones/form_actualizar.php');
+                                    break;
+                                case 'INSERT':
+                                    include('php/operaciones/insertar.php');
+                                    include('formularios/operaciones/form_insertar.php');
+                                    break;
+                                case 'DELETE':
+                                    include('php/operaciones/borrar.php');
+                                    include('formularios/operaciones/form_borrar.php');
+                                    break;
+                                case 'CONSULTAR':
+                                    include('php/inspeccionar/bitacora.php');
+                                    include('formularios/inspeccionar/form_bitacora.php');
+                                    break;
+                                case 'RECUPERAR':
+                                    include('php/inspeccionar/recuperar.php');
+                                    include('formularios/inspeccionar/form_recuperar.php');
+                                    break;
+                                case 'PERMISOS':
+                                    include('php/inspeccionar/permisos.php');
+                                    include('formularios/inspeccionar/form_permisos.php');
+                                    break;
+                                default:
+                                    echo '<p>Operacion no disponible</p>';
+                                    break;
+                            }
+                        ?>
+                    </div>
                 <?php endif; ?>
             <?php endif; ?>
         <?php endif ?>
