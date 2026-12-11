@@ -17,7 +17,7 @@ if (isset($_POST['btn_actualizar'])) {
 
             if ($tablaSeleccionada === 'usuario' && !empty($datosNuevos['correo_elec'])) {
                 if (!filter_var($datosNuevos['correo_elec'], FILTER_VALIDATE_EMAIL)) {
-                    echo "<p><strong>Error al actualizar:</strong> El correo electrónico no tiene un formato válido (ej. Diego12@gmail.com).</p>";
+                    echo "<p class='alerta-error'><strong>Error al actualizar:</strong> El correo electrónico no tiene un formato válido (ej. Diego12@gmail.com).</p>";
                     $datosNuevos = [];
                 }
             }
@@ -72,13 +72,32 @@ if (isset($_POST['btn_actualizar'])) {
                 if (isset($sql)) {
                     $stm = $con->prepare($sql);
                     $stm->execute($valores);
-                    echo "<p>Registro actualizado correctamente.</p>";
+                    echo "<p class='alerta-exito'>Registro actualizado correctamente.</p>";
                 }
                 $idSeleccionado = '';
             }
         } catch (PDOException $e) {
-            echo "<p>Error al actualizar el registro: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . "</p>";
+            $msg = $e->getMessage();
+            if ($e->getCode() === '23505') {
+                if (strpos($msg, 'unico_curso_numorden') !== false) {
+                    echo "<p class='alerta-error'><strong>Error al actualizar:</strong> Ese curso ya tiene una lección con ese número de orden (<strong>numorden</strong>). Elige otro número.</p>";
+                } elseif (strpos($msg, 'correo_elec') !== false) {
+                    echo "<p class='alerta-error'><strong>Error al actualizar:</strong> Ese correo electrónico ya está registrado por otro usuario.</p>";
+                } else {
+                    echo "<p class='alerta-error'><strong>Error al actualizar:</strong> Ya existe un registro con esa llave primaria (ID duplicado).</p>";
+                }
+            } elseif ($e->getCode() === '23503') {
+                echo "<p class='alerta-error'><strong>Error al actualizar:</strong> No se puede cambiar o relacionar el dato porque viola una llave foránea.</p>";
+            } elseif ($e->getCode() === '23514') {
+                echo "<p class='alerta-error'><strong>Error al actualizar:</strong> Algún dato no cumple con el formato o rango permitido.</p>";
+            } elseif ($e->getCode() === '42501') {
+                echo "<p class='alerta-error'><strong>Error al actualizar:</strong> No tienes permisos suficientes para modificar esta tabla.</p>";
+            } else {
+                echo "<p class='alerta-error'><strong>Error al actualizar:</strong> No se pudo guardar la modificación.</p>";
+            }
         }
+    } else {
+        echo "<p class='alerta-aviso'> Selecciona un registro válido antes de guardar cambios.</p>";
     }
 }
 
@@ -119,7 +138,7 @@ if (!empty($idSeleccionado)) {
             $registroAEditar = $stm->fetch(PDO::FETCH_ASSOC);
         }
     } catch (PDOException $e) {
-        echo "<p>Error al obtener el registro a editar.</p>";
+        echo "<p class='alerta-error'>Error al obtener el registro a editar.</p>";
     }
 }
 
@@ -128,7 +147,7 @@ try {
     $stmt = $con->query("SELECT * FROM " . $tablaSeleccionada);
     $filas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    echo "<p>Error al cargar registros de la tabla.</p>";
+    echo "<p class='alerta-error'>Error al cargar registros de la tabla.</p>";
 }
 /*lista desplegable para mis llaves foraneas*/
 $opcionesCategorias = [];
