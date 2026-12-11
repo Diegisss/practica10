@@ -2,7 +2,7 @@
 
 Esta practica consiste en realizar una conexion a una base de datos de una aplicacion a un servidor remoto y desde cualquier dispositivo.
 
-***Tecnologias Aplicadas***
+# ***Tecnologias Aplicadas***
 Las tecnologias aplicadas para esta aplicacion son:
 
 **Base de Datos:** PostgreSQL (incluye PL/pgSQL, Triggers, Procedimientos Almacenados con SQL, aplicamos restricciones `CHECK` y Esquema de seguridad para los usuarios de la aplicacion.)
@@ -13,10 +13,16 @@ Las tecnologias aplicadas para esta aplicacion son:
 
 **Servidor:** Apache HTTP Server en Ubuntu Linux (`~/public_html/practica10/`)
 
-***Diseño de la Base de datos***
+# ***Diseño de la Base de datos***
 Mi diseño consta de **8 tablas** y **1 tabla de auditoria (`Bitacora`)**:
 
-**Especializacion con Disjuncion (`d`):** La tabla  `Usuario` actua como una superclase y esta se divide en 3 tablas, una en `Estua`
+**Especializacion con Disjuncion (`d`):** La tabla  `Usuario` actua como una superclase y esta se divide en 3 tablas, una en `Estudiante` con prefijo `E`, `Instructor` con prefijo `I` y `Administrador` con prefijo `A`. Esta regla se garantiza mediante una restricción `CHECK` en el atributo `id_usuario`, esto impide que un mismo usuario pertenezca a dos roles simultáneamente.
+
+**Llave Primaria Compuesta:** La tabla `Inscripcion` resuelve la relación de muchos a muchos entre `Estudiante` y `Curso` mediante la llave compuesta `(id_usuario_estudiante, id_curso)`.
+
+**Tabla `Bitacora`:** Almacena automáticamente un historial con cada inserción, modificación o eliminación realizada en las demás tablas, guardando qué usuario hizo el cambio, cuándo ocurrió y los datos anteriores y nuevos para poder rastrear o revertir operaciones.
+
+## ***Diagrama de la Base de datos (solo de las 8 tablas)***
 
 ```mermaid
 erDiagram
