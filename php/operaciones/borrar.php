@@ -29,13 +29,13 @@ if (isset($_POST['borrar'])) {
             }
 
             if ($eliminado) {
-                echo "<p>Registro eliminado correctamente</p>";
+                echo "<p class='alerta-exito'>Registro eliminado correctamente</p>";
             } else {
-                echo "<p>No se encontró el registro a eliminar</p>";
+                echo "<p class='alerta-error'>No se encontró el registro a eliminar</p>";
             }
         } catch (PDOException $e) {
             if ($e->getCode() === '23503') {
-                echo "<p><strong>No se pudo eliminar el registro porque tiene datos asociados.</strong> Debes eliminar primero:</p><ul>";
+                echo "<div class='alerta-error'><p style='margin: 0 0 6px 0;'><strong>No se pudo eliminar el registro porque tiene datos asociados.</strong> Debes eliminar primero:</p><ul style='margin: 0; padding-left: 20px;'>";
 
                 if ($tablaSeleccionada === 'usuario') {
                     foreach (['estudiante', 'instructor', 'administrador'] as $hija) {
@@ -93,13 +93,15 @@ if (isset($_POST['borrar'])) {
                     } catch (PDOException $ex) {}
                 }
 
-                echo "</ul>";
+                echo "</ul></div>";
+            } elseif ($e->getCode() === '42501'){
+                echo "<p class='alerta-error'><strong>Error al eliminar:</strong> No tienes permisos suficientes para eliminar registros en esta tabla.</p>";
             } else {
-                echo "<p>No se pudo eliminar el registro: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . "</p>";
+                echo "<p class='alerta-error'>No se pudo eliminar el registro: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . "</p>";
             }
         }
     } else {
-        echo "<p>Seleccione un registro valido</p>";
+        echo "<p class='alerta-aviso'>Seleccione un registro valido</p>";
     }
 }
 
@@ -108,5 +110,5 @@ try {
     $stmt = $con->query("SELECT * FROM " . $tablaSeleccionada);
     $filas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    echo "<p>Error al cargar los datos de la tabla</p>";
+    echo "<p class='alerta-error'>Error al cargar los datos de la tabla</p>";
 }
