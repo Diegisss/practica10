@@ -3,191 +3,296 @@
 }
 
 body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background-color: #f1f5f9;
-    color: #1e293b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #eef1f5;
+    color: #1f2328;
     line-height: 1.5;
     margin: 0 auto;
     padding: 20px 16px;
-    max-width: 1080px;
+    max-width: 1140px;
 }
 
 h3 {
-    color: #1d4ed8;
+    color: #162447;
+    font-size: 1.1rem;
     font-weight: 700;
     margin: 0 0 8px 0;
 }
 
 h4 {
-    color: #15803d;
-    font-weight: 700;
-    margin: 0 0 8px 0;
+    color: #162447;
     font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 6px 0;
 }
 
 p {
-    margin: 6px 0 12px 0;
+    margin: 4px 0 12px 0;
+    color: #424a53;
+    font-size: 0.94rem;
 }
 
-.usuario {
-    color: #1d4ed8;
-    font-weight: 700;
-    font-family: ui-monospace, Consolas, monospace;
-    background-color: #eff6ff;
-    border: 1px solid #bfdbfe;
-    padding: 2px 7px;
-    border-radius: 4px;
-}
-
-/* --- Barra superior --- */
+/* --- Cabecera oscura institucional --- */
 .barra-superior {
-    background-color: #ffffff;
+    background-color: #162447;
+    color: #ffffff;
     padding: 16px 24px;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    border-bottom: 3px solid #cbd5e1;
+    border-radius: 6px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
+}
+
+.barra-superior h3 {
+    color: #ffffff;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px 0;
 }
 
 .barra-superior p {
+    color: #cbd5e1;
     margin: 0;
-    font-size: 0.92rem;
-    color: #475569;
+    font-size: 0.88rem;
 }
 
-/*Contenedor principal*/
-
-.principal {
-    background-color: #ffffff;
-    padding: 24px;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
+.usuario {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    color: #93c5fd;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
 }
 
-.principal section {
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid #e2e8f0;
-}
-
-/*Estilo base para tus botones*/
 .cerrar {
-    display: inline-block;
-    margin: 4px 6px 4px 0;
-    padding: 8px 14px;
-    border-radius: 6px;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #1a2e05;
-    background-color: #bef264;
-    border: 1px solid #65a30d;
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #fecaca;
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    padding: 7px 14px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition: background-color 0.15s, color 0.15s;
 }
 
 .cerrar:hover {
-    background-color: #a3e635;
-    border-color: #4d7c0f;
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
 }
 
-/* 1. Botón "Cerrar Sesión" en la barra superior */
-.barra-superior .cerrar {
-    font-family: inherit;
-    margin: 0;
-    color: #991b1b;
-    background-color: #fee2e2;
-    border-color: #fca5a5;
+/* --- Contenedor principal --- */
+.principal {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 6px;
+    border: 1px solid #d0d7de;
 }
 
-.barra-superior .cerrar:hover {
-    background-color: #fecaca;
-    border-color: #ef4444;
+.principal section {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e7eb;
 }
 
-/*Botones de tablas en la pantalla inicial */
-section .cerrar {
-    color: #1e293b;
-    background-color: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-left: 4px solid #65a30d;
+/* --- Rejilla de tablas en el inicio --- */
+.grid-objetos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
 }
 
-section .cerrar:hover {
-    background-color: #f0fdf4;
-    border-color: #65a30d;
-    color: #14532d;
+.btn-tabla {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1f2328;
+    background-color: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-left: 3px solid #162447;
+    border-radius: 5px;
+    padding: 11px 14px;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
 }
 
-/*Estilos automáticos para los formularios y tablas*/
-.principal input[type="text"],
-.principal input[type="email"],
-.principal input[type="password"],
-.principal input[type="date"],
-.principal input[type="number"],
-.principal select,
-.principal textarea {
+.btn-tabla:hover {
+    background-color: #eef2ff;
+    border-color: #1d4ed8;
+    color: #1d4ed8;
+}
+
+/* --- Barra superior dentro de una tabla seleccionada --- */
+.cabecera-tabla {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.btn-volver {
+    background-color: #f6f8fa;
+    color: #24292f;
+    border: 1px solid #d0d7de;
+    padding: 7px 14px;
+    border-radius: 5px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.btn-volver:hover {
+    background-color: #eaeef2;
+}
+
+.estado-objeto {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: #57606a;
+}
+
+.etiqueta-mono {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    background-color: #f6f8fa;
+    border: 1px solid #d0d7de;
+    color: #162447;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+/* --- Pestañas de operaciones (SELECT, INSERT, UPDATE, DELETE, etc.) --- */
+.barra-operaciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 20px 0;
+}
+
+.btn-op {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 5px;
+    background-color: #f6f8fa;
+    color: #24292f;
+    border: 1px solid #d0d7de;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-op:hover {
+    background-color: #eaeef2;
+    border-color: #8c959f;
+}
+
+.btn-op.activo {
+    background-color: #162447;
+    color: #ffffff;
+    border-color: #162447;
+}
+
+/* --- Formularios internos (Filtrar, Insertar, Actualizar, Borrar) --- */
+.principal form select,
+.principal form input[type="text"],
+.principal form input[type="email"],
+.principal form input[type="password"],
+.principal form input[type="date"],
+.principal form input[type="number"],
+.principal form textarea {
     padding: 7px 10px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #d0d7de;
     border-radius: 5px;
     font-family: inherit;
-    font-size: 0.92rem;
-    color: #1e293b;
+    font-size: 0.9rem;
+    color: #1f2328;
     background-color: #ffffff;
+    vertical-align: middle;
 }
 
-.principal input:focus,
-.principal select:focus,
-.principal textarea:focus {
+.principal form select:focus,
+.principal form input:focus,
+.principal form textarea:focus {
     outline: none;
     border-color: #1d4ed8;
 }
 
 .principal input[type="submit"],
-.principal button:not(.cerrar) {
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-weight: 700;
+.principal button:not(.cerrar):not(.btn-tabla):not(.btn-volver):not(.btn-op) {
+    background-color: #1d4ed8;
     color: #ffffff;
-    background-color: #15803d;
-    border: 1px solid #166534;
+    border: 1px solid #1e40af;
+    padding: 7px 15px;
+    border-radius: 5px;
+    font-size: 0.88rem;
+    font-weight: 600;
     cursor: pointer;
+    vertical-align: middle;
+    transition: background-color 0.15s;
 }
 
 .principal input[type="submit"]:hover,
-.principal button:not(.cerrar):hover {
-    background-color: #166534;
+.principal button:not(.cerrar):not(.btn-tabla):not(.btn-volver):not(.btn-op):hover {
+    background-color: #1e40af;
+}
+
+/* --- Contenedor para que ninguna tabla se salga del borde --- */
+.tabla-scroll {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
 }
 
 .principal table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 16px;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
+    margin: 0;
 }
 
 .principal th,
 .principal td {
     padding: 9px 12px;
-    border: 1px solid #cbd5e1;
+    border-bottom: 1px solid #d0d7de;
+    border-right: 1px solid #eaeef2;
     text-align: left;
+    white-space: nowrap;
 }
 
 .principal th {
-    background-color: #f1f5f9;
-    color: #0f172a;
+    background-color: #f6f8fa;
+    color: #1f2328;
     font-weight: 700;
+    border-bottom: 2px solid #d0d7de;
 }
 
 .principal tr:nth-child(even) td {
-    background-color: #f8fafc;
+    background-color: #f9fbfd;
 }
 
-@media (max-width: 600px) {
-    header,
+.principal tr:hover td {
+    background-color: #f0f4f8;
+}
+
+@media (max-width: 640px) {
     .barra-superior {
         flex-direction: column;
         text-align: center;
@@ -196,6 +301,5 @@ section .cerrar:hover {
 
     .principal {
         padding: 16px;
-        overflow-x: auto;
     }
 }
