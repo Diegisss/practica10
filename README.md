@@ -1,6 +1,23 @@
 # ***PRACTICA 10 DE TALLER DE BASE DE DATOS***
 
-Esta practica consiste en realizar una conexion a una base de datos de una aplicacion a un servidor remoto y desde cualquier dispositivo
+Esta practica consiste en realizar una conexion a una base de datos de una aplicacion a un servidor remoto y desde cualquier dispositivo.
+
+***Tecnologias Aplicadas***
+Las tecnologias aplicadas para esta aplicacion son:
+
+**Base de Datos:** PostgreSQL (incluye PL/pgSQL, Triggers, Procedimientos Almacenados con SQL, aplicamos restricciones `CHECK` y Esquema de seguridad para los usuarios de la aplicacion.)
+
+**Backend:** Se utilizo PHP 8.5 con `pdo_pgsql` (consultas preparadas y un control sobre el manejo de excepciones `PDOException`).
+
+**Frontend:** Se utilizo el lenguaje de etiquetas HTML5, CSS (todo el diseño fue hecho con CSS).
+
+**Servidor:** Apache HTTP Server en Ubuntu Linux (`~/public_html/practica10/`)
+
+***Diseño de la Base de datos***
+Mi diseño consta de **8 tablas** y **1 tabla de auditoria (`Bitacora`)**:
+
+**Especializacion con Disjuncion (`d`):** La tabla  `Usuario` actua como una superclase y esta se divide en 3 tablas, una en `Estua`
+
 ```mermaid
 erDiagram
     Usuario ||--o| Estudiante: "d"
