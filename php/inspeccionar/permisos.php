@@ -24,6 +24,7 @@ $privilegios = [
 ];
 
 $mensajePermisos = '';
+$claseAlerta = 'alerta-error';
 
 if (isset($_POST['guardar_permisos'])) {
     $marcados = $_POST['perm'] ?? [];
@@ -51,11 +52,13 @@ if (isset($_POST['guardar_permisos'])) {
 
         $con->commit();
         $mensajePermisos = "Permisos actualizados correctamente.";
+        $claseAlerta = 'alerta-exito';
     } catch (PDOException $e) {
         if ($con->inTransaction()) {
             $con->rollBack();
         }
         $mensajePermisos = "Error al actualizar permisos: " . $e->getMessage();
+        $claseAlerta = 'alerta-error';
     }
 }
 
