@@ -9,7 +9,7 @@
 <h2>Matriz de Permisos</h2>
 
 <?php if (!empty($mensajePermisos)): ?>
-    <p><strong><?php echo htmlspecialchars($mensajePermisos, ENT_QUOTES, 'UTF-8'); ?></strong></p>
+    <p class="<?php echo $claseAlerta; ?>"><strong><?php echo htmlspecialchars($mensajePermisos, ENT_QUOTES, 'UTF-8'); ?></strong></p>
 <?php endif; ?>
 
 <form action="index.php" method="post">
