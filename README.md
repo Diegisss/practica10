@@ -94,13 +94,16 @@ erDiagram
 
 ```
 ## ***Tabla de Auditoria o Bitacora***
- ```mermaid
+
+```mermaid
+
 erDiagram
-    Tablas_Operativas ||..o{ Funciones_Trigger : "AFTER INSERT / UPDATE / DELETE"
-    Funciones_Trigger ||..o{ Bitacora : "registra evento"
+    8_Tablas_BD ||..o{ Triggers_y_Funciones : "AFTER INSERT / UPDATE / DELETE"
+    Triggers_y_Funciones ||..o{ Bitacora : "registra TG_OP, OLD y NEW"
     Bitacora ||..o| Procedimiento_Recuperar : "CALL recuperar(codbit)"
-    Procedimiento_Recuperar ||..o{ Tablas_Operativas : "EXECUTE format (revierte)"
-Bitacora{
+    Procedimiento_Recuperar ||..o{ 8_Tablas_BD : "EXECUTE format (INSERT / UPDATE / DELETE)"
+
+    Bitacora{
         SERIAL codbit PK
         VARCHAR operacion
         VARCHAR fecha
