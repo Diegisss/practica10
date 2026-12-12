@@ -198,3 +198,13 @@ PRACTICA10/
 ├── index.php                         # Panel principal de navegación
 └── README.md                         # Documentación del proyecto
 ```
+
+# ***Creador Del Proyecto***
+
+**Nombre Completo:** Diego Jaimes Escobar
+
+**Número De Control:** 24090897
+
+**Carrera:** Ingeniería En Sistemas Computacionales
+
+**Materia:** Taller De Base De Datos
