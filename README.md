@@ -97,7 +97,7 @@ erDiagram
 
 ```mermaid
 erDiagram
-    8_Tablas_BD ||..o{ Triggers_y_Funciones : "AFTER INSERT / UPDATE / DELETE"
+    Tablas_BD ||..o{ Triggers_y_Funciones : "AFTER INSERT / UPDATE / DELETE"
     Triggers_y_Funciones ||..o{ Bitacora : "registra TG_OP, OLD y NEW"
     Bitacora ||..o| Procedimiento_Recuperar : "CALL recuperar(codbit)"
     Procedimiento_Recuperar ||..o{ 8_Tablas_BD : "EXECUTE format (INSERT / UPDATE / DELETE)"
