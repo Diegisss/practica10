@@ -96,7 +96,6 @@ erDiagram
 ## ***Tabla de Auditoria o Bitacora***
 
 ```mermaid
-
 erDiagram
     8_Tablas_BD ||..o{ Triggers_y_Funciones : "AFTER INSERT / UPDATE / DELETE"
     Triggers_y_Funciones ||..o{ Bitacora : "registra TG_OP, OLD y NEW"
