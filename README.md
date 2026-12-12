@@ -5,11 +5,11 @@ Esta practica consiste en realizar una conexion a una base de datos de una aplic
 # ***Tecnologias Aplicadas***
 Las tecnologias aplicadas para esta aplicacion son:
 
-**Base de Datos:** PostgreSQL (incluye PL/pgSQL, Triggers, Procedimientos Almacenados con SQL, aplicamos restricciones `CHECK` y Esquema de seguridad para los usuarios de la aplicacion.)
+**Base de Datos:** PostgreSQL (incluye PL/pgSQL, Triggers, Procedimientos Almacenados con SQL, aplique restricciones `CHECK` y Esquema de seguridad para los usuarios de la aplicacion.)
 
 **Backend:** Se utilizo PHP 8.5 con `pdo_pgsql` (consultas preparadas y un control sobre el manejo de excepciones `PDOException`).
 
-**Frontend:** Se utilizo el lenguaje de etiquetas HTML5, CSS (todo el diseño fue hecho con CSS).
+**Frontend:** Se utilizo el lenguaje de etiquetas HTML5, CSS (todo el diseño fue hecho con CSS [`login.css`, `panel.css`, `restricciones.css`]) y JavaScript para la parte de las alertas, eventos y varias cosas más (`alertas.js`, `evento.js`, `num_orden.js`, `reglas.js`) junto con algunas imagenes (`images/reglas/`) para validar reglas y manejar eventos en los formularios como los botones de ver y ocultar.
 
 **Servidor:** Apache HTTP Server en Ubuntu Linux (`~/public_html/practica10/`)
 
@@ -136,10 +136,37 @@ flowchart TD
 
 # ***Funcionamiento de la Aplicación Web***
 
-**Inicio de sesión:** Es donde se validan las credenciales del usuario para poder acceder al sistema desde la computadora o el celular.
+**Inicio de sesión y cierre de sesión:** Es donde se validan las credenciales del usuario (`login.html` y `procesarLogin.php`) para poder acceder al panel principal (`index.php`) desde la computadora o el celular, y cerrar la sesión de forma segura con `cerrar.php`.
 
-**Consultas:** Muestra en pantalla los registros guardados de la tabla que se seleccione.
+**Consultas:** Muestra en pantalla los registros guardados de la tabla que se seleccione mediante `form_consultar.php` y `consultar.php`.
 
-**Inserción y Actualización:** Reciben los datos de los formularios y los mandan al motor de base de datos usando consultas preparadas con PDO para evitar inyección SQL y respetar las restricciones `CHECK` y llaves foráneas. En cuanto al apartado de actualizar se evalúa qué tabla se está editando para modificar únicamente sus campos correspondientes.
+**Inserción y Actualización:** Reciben los datos de los formularios (`form_insertar.php` y `form_actualizar.php`), validan reglas y orden en tiempo real con `reglas.js` y `num_orden.js`, y los mandan al motor de base de datos usando consultas preparadas con PDO para evitar inyección SQL y respetar las restricciones `CHECK` y llaves foráneas. En cuanto al apartado de actualizar (`actualizar.php`) se evalúa qué tabla se está editando para modificar únicamente sus campos correspondientes.
 
-**Eliminación:** Permite elegir qué registro borrar. Como `Inscripcion` tiene una llave primaria compuesta, en el formulario se juntan ambos IDs con `implode('|')` y en `borrar.php` se vuelven a separar con `explode('|')`. Además, metí la ejecución dentro de un `try / catch` con `PDOException` para que, si se intenta borrar un registro que está ligado a otra tabla por llave foránea, no truene la página y avise por qué no se pudo eliminar.
+**Eliminación:** Permite elegir qué registro borrar (`form_borrar.php` y `nota_borrar.html`). Como `Inscripcion` tiene una llave primaria compuesta, en el formulario se juntan ambos IDs con `implode('|')` y en `borrar.php` se vuelven a separar con `explode('|')`. Además, metí la ejecución dentro de un `try / catch` con `PDOException` para que, si se intenta borrar un registro que está ligado/asociado a otra tabla por llave foránea, no truene la página y avise por qué no se pudo eliminar.
+
+**Carpeta de Inspección (`inspeccionar`):** En esta carpeta va a permitir revisar directamente desde la web los registros guardados en `Bitacora` (`form_bitacora.php` / `bitacora.php`), consultar los permisos del usuario activo en PostgreSQL (`form_permisos.php` / `permisos.php`) y revertir cambios ejecutando `CALL recuperar(codbit)` (`form_recuperar.php` / `recuperar.php`).
+
+# ***Estructura del Proyecto***
+
+```text
+practica10/
+├── conexion/
+│   └── conexion.php                  # Conexión PDO a PostgreSQL (pdo_pgsql)
+├── css/
+│   └── estilo.css                    # Hojas de estilo hechas con CSS puro
+├── formularios/
+│   ├── autorizacion/
+│   │   └── login.html                # Pantalla de inicio de sesión
+│   └── operaciones/
+│       ├── form_insertar.html        # Formularios para dar de alta registros
+│       ├── form_actualizar.html      # Formularios para editar registros
+│       └── form_borrar.php           # Selección de registros para eliminar
+├── php/
+│   ├── autorizacion/                 # Validación de credenciales y acceso
+│   └── operaciones/
+│       ├── consultar.php             # Consulta general por tabla
+│       ├── insertar.php              # Inserción con consultas preparadas
+│       ├── actualizar.php            # Actualización por entidad
+│       └── borrar.php                # Eliminación con control de llaves compuestas y errores
+└── README.md
+```
