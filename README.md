@@ -149,24 +149,49 @@ flowchart TD
 # ***Estructura del Proyecto***
 
 ```text
-practica10/
-├── conexion/
-│   └── conexion.php                  # Conexión PDO a PostgreSQL (pdo_pgsql)
+PRACTICA10/
 ├── css/
-│   └── estilo.css                    # Hojas de estilo hechas con CSS puro
+│   ├── login.css                     # Diseño del inicio de sesion
+│   ├── panel.css                     # Diseño del panel (index.php)
+│   └── restricciones.css             # Diseño para mostrar las restricciones en los campos
 ├── formularios/
 │   ├── autorizacion/
-│   │   └── login.html                # Pantalla de inicio de sesión
+│   │   ├── login.html                # Apartado de inicio de sesión
+│   │   └── Usuarios.php              # Gestión de usuarios de acceso
+│   ├── inspeccionar/
+│   │   ├── form_bitacora.php         # Consulta visual de movimientos en bitácora
+│   │   ├── form_permisos.php         # Consulta de privilegios del usuario
+│   │   └── form_recuperar.php        # Formulario para revertir cambios por codbit
 │   └── operaciones/
-│       ├── form_insertar.html        # Formularios para dar de alta registros
-│       ├── form_actualizar.html      # Formularios para editar registros
-│       └── form_borrar.php           # Selección de registros para eliminar
+│       ├── form_actualizar.php       # Formularios para editar registros
+│       ├── form_borrar.php           # Selección de registros para eliminar
+│       ├── form_consultar.php        # Selección de tabla a consultar
+│       ├── form_insertar.php         # Formularios para dar de alta registros
+│       └── nota_borrar.html          # Aviso sobre restricciones al eliminar
+├── images/
+│   └── reglas/
+│       ├── bien.png                  # Imagen de regla cumplida
+│       └── mal.png                   # Imagen de regla incumplida
+├── js/
+│   ├── alertas.js                    # Alertas y mensajes en interfaz
+│   ├── evento.js                     # Control de eventos del DOM
+│   ├── num_orden.js                  # Numeración de orden para lecciones
+│   └── reglas.js                     # Validación en tiempo real de restricciones
 ├── php/
-│   ├── autorizacion/                 # Validación de credenciales y acceso
+│   ├── autorizacion/
+│   │   └── procesarLogin.php         # Validación de credenciales
+│   ├── conexion/
+│   │   ├── cerrar.php                # Cierre/Eliminacion de sesión
+│   │   └── conexion.php              # Conexión PDO a PostgreSQL
+│   ├── inspeccionar/
+│   │   ├── bitacora.php              # Consultar registros de Bitacora
+│   │   ├── permisos.php              # Consulta de permisos en PostgreSQL
+│   │   └── recuperar.php             # Ejecución de CALL recuperar(codbit)
 │   └── operaciones/
-│       ├── consultar.php             # Consulta general por tabla
-│       ├── insertar.php              # Inserción con consultas preparadas
-│       ├── actualizar.php            # Actualización por entidad
-│       └── borrar.php                # Eliminación con control de llaves compuestas y errores
-└── README.md
+│       ├── actualizar.php            # Actualización
+│       ├── borrar.php                # Eliminación
+│       ├── consultar.php             # Consulta para ver datos en tablas
+│       └── insertar.php              # Inserción con consultas preparadas
+├── index.php                         # Panel principal de navegación
+└── README.md                         # Documentación del proyecto
 ```
